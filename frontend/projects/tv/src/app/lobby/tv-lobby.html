@@ -114,8 +114,14 @@
                     Video unavailable
                   </div>
                 }
-                <div class="tv-judges-prompt">
-                  Judges — rate on your phone!
+                <div class="tv-running-song">
+                  <div class="tv-song-icon">
+                    <svg lucideMusic class="music-icon"></svg>
+                  </div>
+                  <span class="tv-song-name">{{ perf.songTitle || perf.videoName || 'Karaoke' }}</span>
+                  @if (perf.artist) {
+                    <span class="tv-song-artist">- {{ perf.artist }}</span>
+                  }
                 </div>
                 @if (perf.durationSeconds) {
                   <div class="tv-progress-track">

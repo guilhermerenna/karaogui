@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { LucideChevronLeft, LucideChevronRight, LucideMusic } from '@lucide/angular';
+import { LucideChevronLeft, LucideChevronRight, LucideEighthNotes as LucideMusic } from '@lucide/angular';
 import { GameApiService } from 'api';
 import { RealtimeService } from 'realtime';
 import type { CommentDto, CriterionScore, SessionInfo, VideoDto } from 'contracts';

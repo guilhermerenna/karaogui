@@ -6,11 +6,12 @@ import { GameApiService } from 'api';
 import { RealtimeService, resolveWsUrl } from 'realtime';
 import { LocalVideoPlayerComponent, YoutubeVideoPlayerComponent, formatAppVersion } from 'ui';
 import { UpcomingCarouselComponent } from './upcoming-carousel';
+import { LucideEighthNotes as LucideMusic } from '@lucide/angular';
 
 @Component({
   selector: 'app-tv-lobby',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LocalVideoPlayerComponent, YoutubeVideoPlayerComponent, UpcomingCarouselComponent],
+  imports: [LocalVideoPlayerComponent, YoutubeVideoPlayerComponent, UpcomingCarouselComponent, LucideMusic],
   templateUrl: './tv-lobby.html',
   styleUrl: './tv-lobby.scss',
 })
