@@ -150,6 +150,24 @@ export class GameApiService {
     );
   }
 
+  uploadLocalVideo(
+    token: string,
+    form: { file: File; artist: string; song: string; duration: string; language: string },
+  ): Observable<VideoDto> {
+    const data = new FormData();
+    data.append('file', form.file);
+    data.append('artist', form.artist);
+    data.append('song', form.song);
+    data.append('duration', form.duration);
+    data.append('language', form.language);
+    // Do not set Content-Type — HttpClient adds the multipart boundary automatically.
+    return this.http.post<VideoDto>(
+      `${this.base}/videos/local/upload`,
+      data,
+      { headers: this.authHeaders(token) },
+    );
+  }
+
   deleteVideo(token: string, videoId: string): Observable<void> {
     return this.http.delete<void>(
       `${this.base}/videos/${videoId}`,

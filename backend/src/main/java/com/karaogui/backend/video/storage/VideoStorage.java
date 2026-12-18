@@ -1,5 +1,7 @@
 package com.karaogui.backend.video.storage;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Optional;
 import org.springframework.core.io.Resource;
 
@@ -12,6 +14,19 @@ public interface VideoStorage {
      * @throws IllegalArgumentException if the input is blank, malformed, or escapes the video root
      */
     String normalizeToRelativePath(String inputPath);
+
+    /**
+     * Writes {@code content} as a brand-new file named {@code filename} directly under the video
+     * root directory and returns the resulting relative path. The write fails rather than
+     * overwriting when a file with that name already exists.
+     *
+     * @param filename a single path segment (no directory separators or traversal)
+     * @return the stored path, relative to the video root
+     * @throws java.nio.file.FileAlreadyExistsException if a file with that name already exists
+     * @throws IllegalArgumentException if {@code filename} is blank or not a single path segment
+     * @throws IOException if the file cannot be written
+     */
+    String store(String filename, InputStream content) throws IOException;
 
     /**
      * Resolves a stored relative path into a readable {@link Resource}, returning empty if the path
