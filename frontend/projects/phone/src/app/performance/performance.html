@@ -244,6 +244,12 @@
             }
           }
 
+          @if (session.isHost) {
+            <button class="btn btn-secondary import-from-file-btn" (click)="openFileImport()">
+              Import From File
+            </button>
+          }
+
           <label class="field-label">Select performers</label>
           <div class="performers-slider-wrap">
             <label class="slider-row">
@@ -310,6 +316,50 @@
               </div>
             }
             @if (importError()) { <p class="error-msg action-error">{{ importError() }}</p> }
+          </div>
+        </div>
+      }
+
+      <!-- IMPORT FROM FILE MODAL (host only) -->
+      @if (fileImportOpen()) {
+        <div class="modal-backdrop">
+          <div class="modal-card">
+            <div class="modal-title">Import from file</div>
+
+            <label class="field-label">File</label>
+            <input #fileInput type="file" accept="video/*" (change)="onFileSelected($event)"
+              class="file-input-hidden" />
+            <button type="button" class="btn btn-secondary file-pick-btn" (click)="fileInput.click()">
+              {{ fileImportName() ? 'Choose a different file' : 'Choose file…' }}
+            </button>
+            @if (fileImportName()) {
+              <div class="selected-filename">{{ fileImportName() }}</div>
+            }
+
+            <label class="field-label">Artist</label>
+            <input type="text" [(ngModel)]="fileArtist" class="input field-input" />
+
+            <label class="field-label">Song</label>
+            <input type="text" [(ngModel)]="fileSong" class="input field-input" />
+
+            <label class="field-label">Duration</label>
+            <input type="text" [ngModel]="fileDuration()" (ngModelChange)="fileDuration.set($event)"
+              placeholder="e.g. 3:45" class="input field-input" />
+
+            <label class="field-label">Language</label>
+            <select [(ngModel)]="fileLanguage" class="input field-input">
+              @for (lang of importLanguages; track lang) {
+                <option [value]="lang">{{ lang }}</option>
+              }
+            </select>
+
+            <div class="modal-actions">
+              <button class="btn btn-primary btn-flex" [disabled]="fileImporting()" (click)="submitFileImport()">
+                {{ fileImporting() ? 'Uploading…' : 'Submit' }}
+              </button>
+              <button class="btn btn-flex" [disabled]="fileImporting()" (click)="closeFileImport()">Cancel</button>
+            </div>
+            @if (fileImportError()) { <p class="error-msg action-error">{{ fileImportError() }}</p> }
           </div>
         </div>
       }

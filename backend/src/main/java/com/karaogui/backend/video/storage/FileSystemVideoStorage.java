@@ -1,6 +1,8 @@
 package com.karaogui.backend.video.storage;
 
 import com.karaogui.backend.config.KaraoguiProperties;
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
@@ -43,6 +45,33 @@ public class FileSystemVideoStorage implements VideoStorage {
             return Optional.empty();
         }
         return Optional.of(new FileSystemResource(resolved));
+    }
+
+    @Override
+    public String store(String filename, InputStream content) throws IOException {
+        if (filename == null || filename.isBlank()) {
+            throw new IllegalArgumentException("Filename must not be blank.");
+        }
+        Path candidate;
+        try {
+            candidate = Path.of(filename);
+        } catch (InvalidPathException e) {
+            throw new IllegalArgumentException("Filename is not a valid path segment: " + filename);
+        }
+        // Reject anything that is not a bare single-segment name (no directories / traversal).
+        if (candidate.getNameCount() != 1 || candidate.isAbsolute()
+                || !candidate.getFileName().toString().equals(filename)) {
+            throw new IllegalArgumentException("Filename must be a single path segment: " + filename);
+        }
+        Files.createDirectories(rootDir);
+        Path target = rootDir.resolve(filename).normalize();
+        if (!target.startsWith(rootDir) || target.equals(rootDir)) {
+            throw new IllegalArgumentException("Filename must resolve to a file inside " + rootDir);
+        }
+        // Files.copy without REPLACE_EXISTING throws FileAlreadyExistsException if the target
+        // exists — an atomic duplicate guard with no check-then-write race.
+        Files.copy(content, target);
+        return rootDir.relativize(target).toString().replace('\\', '/');
     }
 
     private Path resolveUnderRoot(String rawPath) {

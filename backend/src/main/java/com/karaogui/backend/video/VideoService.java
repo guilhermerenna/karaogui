@@ -14,13 +14,19 @@ import com.karaogui.backend.video.dto.VideoDto;
 import com.karaogui.backend.video.dto.VideoSearchResponse;
 import com.karaogui.backend.video.storage.VideoStorage;
 import jakarta.persistence.EntityNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class VideoService {
@@ -150,6 +156,49 @@ public class VideoService {
         return toDto(videoRepo.save(video));
     }
 
+    /**
+     * Stores an uploaded video file under the configured video root and registers it in the
+     * library. The on-disk file is named {@code <artist>_<song>_<duration>_<language>.<ext>}
+     * (the original upload name is discarded); the extension is taken from the uploaded file.
+     * Returns 409 ({@link GameStateException}) if a file with that name already exists.
+     */
+    @Transactional
+    public VideoDto uploadLocalVideo(MultipartFile file, String artist, String song,
+            String duration, String language) {
+        if (file == null || file.isEmpty()) {
+            throw new GameStateException("VIDEO_FILE_MISSING", "A video file is required.");
+        }
+        String artistValue = blankToNull(artist);
+        String songValue = blankToNull(song);
+        String durationValue = blankToNull(duration);
+        String languageValue = blankToNull(language);
+        if (artistValue == null || songValue == null || durationValue == null || languageValue == null) {
+            throw new GameStateException("MISSING_FIELDS",
+                    "Artist, song, duration and language are all required.");
+        }
+
+        String extension = extensionOf(file.getOriginalFilename());
+        String filename = sanitizeSegment(artistValue) + "_" + sanitizeSegment(songValue) + "_"
+                + sanitizeSegment(durationValue) + "_" + sanitizeSegment(languageValue) + "." + extension;
+
+        String localPath;
+        try (InputStream content = file.getInputStream()) {
+            localPath = videoStorage.store(filename, content);
+        } catch (FileAlreadyExistsException e) {
+            throw new GameStateException("VIDEO_FILE_EXISTS",
+                    "A file named \"" + filename + "\" already exists.");
+        } catch (IllegalArgumentException e) {
+            throw new GameStateException("INVALID_VIDEO_PATH", e.getMessage());
+        } catch (IOException e) {
+            throw new GameStateException("VIDEO_UPLOAD_FAILED", "Could not store the uploaded file.");
+        }
+
+        // Reuse the local-registration path to create the library row for the freshly-stored file.
+        return registerLocalVideo(new RegisterLocalVideoRequest(
+                null, localPath, songValue, artistValue, null,
+                parseDurationSeconds(durationValue), null));
+    }
+
     @Transactional(readOnly = true)
     public VideoSearchResponse search(PlayerIdentity identity, String query, int page) {
         ScopeGuard.requireScope(identity, identity.gameId());
@@ -240,5 +289,46 @@ public class VideoService {
         }
         String trimmed = s.trim();
         return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    /**
+     * Strips path separators and control characters so a user-supplied value is safe to embed as
+     * part of a single filename segment. Other characters (spaces, colons, etc.) are preserved.
+     */
+    private static String sanitizeSegment(String raw) {
+        return raw.trim().replaceAll("[\\\\/\\x00-\\x1F]", "").trim();
+    }
+
+    /** Extension of the uploaded file, lowercased and reduced to alphanumerics; defaults to mp4. */
+    private static String extensionOf(String originalFilename) {
+        if (originalFilename == null || originalFilename.isBlank()) {
+            return "mp4";
+        }
+        String name = Path.of(originalFilename).getFileName().toString();
+        int dot = name.lastIndexOf('.');
+        if (dot <= 0 || dot == name.length() - 1) {
+            return "mp4";
+        }
+        String ext = name.substring(dot + 1).replaceAll("[^A-Za-z0-9]", "").toLowerCase();
+        return ext.isEmpty() ? "mp4" : ext;
+    }
+
+    private static final Pattern MMSS = Pattern.compile("^(\\d+):([0-5]?\\d)$");
+
+    /** Best-effort parse of a duration field into seconds; supports plain seconds and m:ss. */
+    private static Long parseDurationSeconds(String raw) {
+        String s = raw.trim();
+        try {
+            if (s.matches("\\d+")) {
+                return Long.parseLong(s);
+            }
+            Matcher m = MMSS.matcher(s);
+            if (m.matches()) {
+                return Long.parseLong(m.group(1)) * 60 + Long.parseLong(m.group(2));
+            }
+        } catch (NumberFormatException ignored) {
+            // Unparseable duration strings fall through to null.
+        }
+        return null;
     }
 }

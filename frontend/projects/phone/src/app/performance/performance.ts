@@ -55,6 +55,20 @@ export class PerformanceComponent implements OnInit, OnDestroy {
   importing = signal(false);
   importError = signal('');
 
+  // Import-from-file modal (host only)
+  readonly importLanguages = ['English', 'Portuguese', 'Spanish', 'French', 'Korean', 'Hindi'];
+  fileImportOpen = signal(false);
+  fileImportFile: File | null = null;
+  fileImportName = signal('');
+  fileArtist = '';
+  fileSong = '';
+  // Signal (not a plain field) so the browser-detected duration reflects in the input
+  // under zoneless change detection, where an async plain-field write would not.
+  fileDuration = signal('');
+  fileLanguage = 'Portuguese';
+  fileImporting = signal(false);
+  fileImportError = signal('');
+
   confirming = signal(false);
   volunteering = signal(false);
   submittingEval = signal(false);
@@ -336,6 +350,82 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       error: (err: HttpErrorResponse) => {
         this.importing.set(false);
         this.importError.set(err.error?.error?.message ?? 'Could not import video.');
+      },
+    });
+  }
+
+  openFileImport() {
+    this.fileImportOpen.set(true);
+    this.fileImportFile = null;
+    this.fileImportName.set('');
+    this.fileArtist = '';
+    this.fileSong = '';
+    this.fileDuration.set('');
+    this.fileLanguage = 'Portuguese';
+    this.fileImporting.set(false);
+    this.fileImportError.set('');
+  }
+
+  closeFileImport() {
+    this.fileImportOpen.set(false);
+    this.fileImportError.set('');
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.fileImportFile = file;
+    this.fileImportName.set(file?.name ?? '');
+    if (file) this._detectDuration(file);
+  }
+
+  // Read the mp4 duration in the browser from the file's metadata header and pre-fill the
+  // (still editable) Duration field as m:ss. Failures leave the field for manual entry.
+  private _detectDuration(file: File) {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.onloadedmetadata = () => {
+      URL.revokeObjectURL(url);
+      const secs = video.duration;
+      if (Number.isFinite(secs) && secs > 0) {
+        const total = Math.round(secs);
+        const mins = Math.floor(total / 60);
+        const rem = total % 60;
+        this.fileDuration.set(`${mins}:${String(rem).padStart(2, '0')}`);
+      }
+    };
+    video.onerror = () => URL.revokeObjectURL(url);
+    video.src = url;
+  }
+
+  submitFileImport() {
+    if (!this.session) return;
+    const artist = this.fileArtist.trim();
+    const song = this.fileSong.trim();
+    const duration = this.fileDuration().trim();
+    const language = this.fileLanguage;
+    if (!this.fileImportFile || !artist || !song || !duration || !language) {
+      this.fileImportError.set('Please select a file and fill in every field.');
+      return;
+    }
+    this.fileImporting.set(true);
+    this.fileImportError.set('');
+    this.api.uploadLocalVideo(this.session.token, {
+      file: this.fileImportFile, artist, song, duration, language,
+    }).subscribe({
+      next: (video) => {
+        this.fileImporting.set(false);
+        this.closeFileImport();
+        // Surface the newly-uploaded video immediately and pre-select it.
+        this.searchQuery.set('');
+        this.videoPage.set(0);
+        this.selectedVideo.set(video);
+        this.runSearch();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.fileImporting.set(false);
+        this.fileImportError.set(err.error?.error?.message ?? 'Could not import file.');
       },
     });
   }
