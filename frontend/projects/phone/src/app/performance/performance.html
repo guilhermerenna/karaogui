@@ -248,6 +248,9 @@
             <button class="btn btn-secondary import-from-file-btn" (click)="openFileImport()">
               Import From File
             </button>
+            <button class="btn btn-secondary import-from-file-btn" (click)="openRegisterScan()">
+              Register video
+            </button>
           }
 
           <label class="field-label">Select performers</label>
@@ -360,6 +363,64 @@
               <button class="btn btn-flex" [disabled]="fileImporting()" (click)="closeFileImport()">Cancel</button>
             </div>
             @if (fileImportError()) { <p class="error-msg action-error">{{ fileImportError() }}</p> }
+          </div>
+        </div>
+      }
+
+      <!-- REGISTER VIDEO (SCAN) MODAL (host only) -->
+      @if (registerScanOpen()) {
+        <div class="modal-backdrop">
+          <div class="modal-card">
+            @if (registerTarget() === null) {
+              <div class="modal-title">Register videos</div>
+              @if (scanning()) {
+                <div class="search-status-text">Scanning video folder…</div>
+              } @else if (scanError()) {
+                <p class="error-msg action-error">{{ scanError() }}</p>
+              } @else if (newVideos().length === 0) {
+                <div class="search-status-text">No new files found. Everything is already registered.</div>
+              } @else {
+                <div class="scan-list">
+                  @for (path of newVideos(); track path) {
+                    <div class="scan-row">
+                      <div class="scan-filename">{{ fileNameOf(path) }}</div>
+                      <button class="btn btn-primary scan-add-btn" (click)="startAdd(path)">Add</button>
+                    </div>
+                  }
+                </div>
+              }
+              <div class="modal-actions">
+                <button class="btn btn-flex" (click)="closeRegisterScan()">Close</button>
+              </div>
+            } @else {
+              <div class="modal-title">Register “{{ fileNameOf(registerTarget()!) }}”</div>
+
+              <label class="field-label">Artist</label>
+              <input type="text" [(ngModel)]="regArtist" class="input field-input" />
+
+              <label class="field-label">Song</label>
+              <input type="text" [(ngModel)]="regSong" class="input field-input" />
+
+              <label class="field-label">Duration (seconds)</label>
+              <input type="number" min="1" [(ngModel)]="regDuration" placeholder="e.g. 225"
+                class="input field-input" />
+
+              <label class="field-label">Language</label>
+              <select [(ngModel)]="regLanguage" class="input field-input">
+                @for (lang of importLanguages; track lang) {
+                  <option [value]="lang">{{ lang }}</option>
+                }
+              </select>
+
+              <div class="modal-actions">
+                <button class="btn btn-primary btn-flex" [disabled]="!canRegister || registering()"
+                  (click)="submitRegister()">
+                  {{ registering() ? 'Registering…' : 'Submit' }}
+                </button>
+                <button class="btn btn-flex" [disabled]="registering()" (click)="cancelAdd()">Back</button>
+              </div>
+              @if (registerError()) { <p class="error-msg action-error">{{ registerError() }}</p> }
+            }
           </div>
         </div>
       }

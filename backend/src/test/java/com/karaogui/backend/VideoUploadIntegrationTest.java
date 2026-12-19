@@ -1,14 +1,20 @@
 package com.karaogui.backend;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.karaogui.backend.video.Video;
 import com.karaogui.backend.video.VideoRepository;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +25,10 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.util.FileSystemUtils;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -51,6 +60,9 @@ class VideoUploadIntegrationTest {
 
     @Autowired
     VideoRepository videoRepo;
+
+    @Autowired
+    ObjectMapper mapper;
 
     @Test
     void upload_storesFileUnderDerivedNameAndRegistersLibraryRow() throws Exception {
@@ -113,5 +125,27 @@ class VideoUploadIntegrationTest {
                 .param("language", "English"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.error.code").value("MISSING_FIELDS"));
+    }
+
+    @Test
+    void scan_returnsOnlyFilesNotYetInLibrary() throws Exception {
+        Path dir = VIDEO_ROOT.resolve("scan-test");
+        Files.createDirectories(dir);
+        Files.write(dir.resolve("known.mp4"), new byte[] {1});
+        Files.write(dir.resolve("fresh.mp4"), new byte[] {2});
+
+        // Register one of the two files directly, by its root-relative path.
+        videoRepo.save(new Video(UUID.randomUUID(), null, null, "scan-test/known.mp4",
+                "Known", null, "Known Song", "Known Artist", 100L, Instant.now(), null));
+
+        MvcResult res = mvc.perform(get("/api/videos/local/scan"))
+                .andExpect(status().isOk())
+                .andReturn();
+        JsonNode newVideos = mapper.readTree(res.getResponse().getContentAsString()).get("newVideos");
+        List<String> paths = new ArrayList<>();
+        newVideos.forEach(n -> paths.add(n.asText()));
+
+        assertThat(paths).contains("scan-test/fresh.mp4");
+        assertThat(paths).doesNotContain("scan-test/known.mp4");
     }
 }

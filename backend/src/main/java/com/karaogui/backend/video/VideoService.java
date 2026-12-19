@@ -20,6 +20,7 @@ import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -197,6 +198,22 @@ public class VideoService {
         return registerLocalVideo(new RegisterLocalVideoRequest(
                 null, localPath, songValue, artistValue, null,
                 parseDurationSeconds(durationValue), null));
+    }
+
+    /**
+     * Scans the video root for files that have no corresponding library row yet, returning their
+     * paths (relative to the root) so the host can register metadata for each one.
+     */
+    @Transactional(readOnly = true)
+    public List<String> scanForNewVideos() {
+        List<String> onDisk;
+        try {
+            onDisk = videoStorage.listRelativeFilePaths();
+        } catch (IOException e) {
+            throw new GameStateException("VIDEO_SCAN_FAILED", "Could not scan the video folder.");
+        }
+        Set<String> known = Set.copyOf(videoRepo.findAllLocalPaths());
+        return onDisk.stream().filter(path -> !known.contains(path)).toList();
     }
 
     @Transactional(readOnly = true)

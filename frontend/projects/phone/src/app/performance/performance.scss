@@ -608,6 +608,42 @@ select.field-input {
   }
 }
 
+/* Register-video scan list */
+.scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin-bottom: .75rem;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.scan-row {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+/* Full filename, wrapping as needed — never truncate. */
+.scan-filename {
+  flex: 1;
+  min-width: 0;
+  font-size: .85rem;
+  color: #111;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  white-space: normal;
+}
+
+.scan-add-btn {
+  width: auto;
+  flex-shrink: 0;
+  padding: .4rem .9rem;
+}
+
 /* Import Modal */
 .modal-backdrop {
   position: fixed;

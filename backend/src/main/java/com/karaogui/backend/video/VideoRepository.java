@@ -41,4 +41,7 @@ public interface VideoRepository extends JpaRepository<Video, UUID> {
             ORDER BY v.createdAt DESC
             """)
     List<Video> findAllLocalByOrderByCreatedAtDesc(Pageable pageable);
+
+    @Query("SELECT v.localPath FROM Video v WHERE v.localPath IS NOT NULL AND v.localPath <> ''")
+    List<String> findAllLocalPaths();
 }

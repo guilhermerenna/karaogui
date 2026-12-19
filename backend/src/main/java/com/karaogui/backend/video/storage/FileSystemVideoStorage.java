@@ -7,7 +7,9 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
@@ -72,6 +74,25 @@ public class FileSystemVideoStorage implements VideoStorage {
         // exists — an atomic duplicate guard with no check-then-write race.
         Files.copy(content, target);
         return rootDir.relativize(target).toString().replace('\\', '/');
+    }
+
+    @Override
+    public List<String> listRelativeFilePaths() throws IOException {
+        if (!Files.isDirectory(rootDir)) {
+            return List.of();
+        }
+        try (Stream<Path> paths = Files.walk(rootDir)) {
+            return paths
+                    .filter(Files::isRegularFile)
+                    .filter(p -> {
+                        Path name = p.getFileName();
+                        return name != null && !name.toString().startsWith(".");
+                    })
+                    .map(p -> rootDir.relativize(p).toString().replace('\\', '/'))
+                    .filter(s -> !s.isBlank())
+                    .sorted()
+                    .toList();
+        }
     }
 
     private Path resolveUnderRoot(String rawPath) {
