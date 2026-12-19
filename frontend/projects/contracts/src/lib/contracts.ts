@@ -141,6 +141,19 @@ export interface ImportVideoRequest {
   artist?: string;
 }
 
+export interface RegisterLocalVideoRequest {
+  videoUrl: string;
+  songTitle?: string;
+  artist?: string;
+  videoName?: string;
+  durationSeconds?: number;
+  youtubeUrl?: string;
+}
+
+export interface ScanVideosResponse {
+  newVideos: string[];
+}
+
 export interface EvaluateRequest {
   baseline: CriterionScore[];
   perPerformer: Record<string, CriterionScore[]>;

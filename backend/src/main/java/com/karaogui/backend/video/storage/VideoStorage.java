@@ -2,6 +2,7 @@ package com.karaogui.backend.video.storage;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.core.io.Resource;
 
@@ -33,4 +34,11 @@ public interface VideoStorage {
      * escapes the configured video root or the file does not exist / cannot be read.
      */
     Optional<Resource> resolve(String storedPath);
+
+    /**
+     * Lists every regular file under the configured video root (recursively), as paths relative to
+     * the root using {@code /} separators. Hidden files (names starting with {@code .}) are skipped.
+     * Returns an empty list when the root directory does not exist.
+     */
+    List<String> listRelativeFilePaths() throws IOException;
 }

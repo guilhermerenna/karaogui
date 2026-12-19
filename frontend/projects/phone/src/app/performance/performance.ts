@@ -69,6 +69,27 @@ export class PerformanceComponent implements OnInit, OnDestroy {
   fileImporting = signal(false);
   fileImportError = signal('');
 
+  // Register-video (scan existing files) modal (host only)
+  registerScanOpen = signal(false);
+  scanning = signal(false);
+  scanError = signal('');
+  newVideos = signal<string[]>([]);
+  registerTarget = signal<string | null>(null);
+  regArtist = '';
+  regSong = '';
+  regDuration = '';
+  regLanguage = 'Portuguese';
+  registering = signal(false);
+  registerError = signal('');
+
+  get canRegister(): boolean {
+    return this.regArtist.trim().length > 0
+      && this.regSong.trim().length > 0
+      && /^\d+$/.test(this.regDuration.trim())
+      && Number(this.regDuration.trim()) > 0
+      && this.regLanguage.trim().length > 0;
+  }
+
   confirming = signal(false);
   volunteering = signal(false);
   submittingEval = signal(false);
@@ -426,6 +447,82 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       error: (err: HttpErrorResponse) => {
         this.fileImporting.set(false);
         this.fileImportError.set(err.error?.error?.message ?? 'Could not import file.');
+      },
+    });
+  }
+
+  openRegisterScan() {
+    this.registerScanOpen.set(true);
+    this.registerTarget.set(null);
+    this.newVideos.set([]);
+    this.scanError.set('');
+    this.registerError.set('');
+    this.runScan();
+  }
+
+  closeRegisterScan() {
+    this.registerScanOpen.set(false);
+    this.scanError.set('');
+    this.registerError.set('');
+  }
+
+  runScan() {
+    if (!this.session) return;
+    this.scanning.set(true);
+    this.scanError.set('');
+    this.api.scanLocalVideos(this.session.token).subscribe({
+      next: (res) => {
+        this.scanning.set(false);
+        this.newVideos.set(res.newVideos);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.scanning.set(false);
+        this.scanError.set(err.error?.error?.message ?? 'Could not scan the video folder.');
+      },
+    });
+  }
+
+  // Base filename (last path segment) for display; the full relative path drives registration.
+  fileNameOf(path: string): string {
+    const parts = path.split('/');
+    return parts[parts.length - 1] || path;
+  }
+
+  startAdd(path: string) {
+    this.registerTarget.set(path);
+    this.regArtist = '';
+    this.regSong = '';
+    this.regDuration = '';
+    this.regLanguage = 'Portuguese';
+    this.registerError.set('');
+  }
+
+  cancelAdd() {
+    this.registerTarget.set(null);
+    this.registerError.set('');
+  }
+
+  submitRegister() {
+    const target = this.registerTarget();
+    if (!this.session || !target || !this.canRegister) return;
+    this.registering.set(true);
+    this.registerError.set('');
+    this.api.registerLocalVideo(this.session.token, {
+      videoUrl: target,
+      songTitle: this.regSong.trim(),
+      artist: this.regArtist.trim(),
+      durationSeconds: Number(this.regDuration.trim()),
+    }).subscribe({
+      next: () => {
+        this.registering.set(false);
+        // Drop the just-registered file from the pending list and return to it.
+        this.newVideos.update(list => list.filter(p => p !== target));
+        this.registerTarget.set(null);
+        this.runSearch();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.registering.set(false);
+        this.registerError.set(err.error?.error?.message ?? 'Could not register video.');
       },
     });
   }

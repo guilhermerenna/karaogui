@@ -10,6 +10,8 @@ import type {
   ImportVideoRequest,
   QueuePerformanceRequest,
   RateRequest,
+  RegisterLocalVideoRequest,
+  ScanVideosResponse,
   VideoDto,
   VideoSearchResponse,
 } from 'contracts';
@@ -164,6 +166,21 @@ export class GameApiService {
     return this.http.post<VideoDto>(
       `${this.base}/videos/local/upload`,
       data,
+      { headers: this.authHeaders(token) },
+    );
+  }
+
+  scanLocalVideos(token: string): Observable<ScanVideosResponse> {
+    return this.http.get<ScanVideosResponse>(
+      `${this.base}/videos/local/scan`,
+      { headers: this.authHeaders(token) },
+    );
+  }
+
+  registerLocalVideo(token: string, req: RegisterLocalVideoRequest): Observable<VideoDto> {
+    return this.http.post<VideoDto>(
+      `${this.base}/videos/local`,
+      req,
       { headers: this.authHeaders(token) },
     );
   }

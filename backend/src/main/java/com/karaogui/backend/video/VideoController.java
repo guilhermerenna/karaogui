@@ -2,6 +2,7 @@ package com.karaogui.backend.video;
 
 import com.karaogui.backend.auth.PlayerIdentity;
 import com.karaogui.backend.video.dto.RegisterLocalVideoRequest;
+import com.karaogui.backend.video.dto.ScanVideosResponse;
 import com.karaogui.backend.video.dto.VideoDto;
 import com.karaogui.backend.video.dto.VideoSearchResponse;
 import org.springframework.http.HttpStatus;
@@ -48,5 +49,10 @@ class VideoController {
             @RequestParam("duration") String duration,
             @RequestParam("language") String language) {
         return videoService.uploadLocalVideo(file, artist, song, duration, language);
+    }
+
+    @GetMapping("/local/scan")
+    ScanVideosResponse scanLocal() {
+        return new ScanVideosResponse(videoService.scanForNewVideos());
     }
 }
