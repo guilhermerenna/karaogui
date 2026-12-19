@@ -83,10 +83,11 @@ export class PerformanceComponent implements OnInit, OnDestroy {
   registerError = signal('');
 
   get canRegister(): boolean {
+    const duration = String(this.regDuration ?? '').trim();
     return this.regArtist.trim().length > 0
       && this.regSong.trim().length > 0
-      && /^\d+$/.test(this.regDuration.trim())
-      && Number(this.regDuration.trim()) > 0
+      && /^\d+$/.test(duration)
+      && Number(duration) > 0
       && this.regLanguage.trim().length > 0;
   }
 
@@ -511,7 +512,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       videoUrl: target,
       songTitle: this.regSong.trim(),
       artist: this.regArtist.trim(),
-      durationSeconds: Number(this.regDuration.trim()),
+      durationSeconds: Number(String(this.regDuration ?? '').trim()),
     }).subscribe({
       next: () => {
         this.registering.set(false);
