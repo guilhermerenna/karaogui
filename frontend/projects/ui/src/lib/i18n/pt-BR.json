@@ -220,6 +220,7 @@
       "ranking": "Ranking",
       "noScoresYet": "Sem pontuações ainda",
       "chat": "Chat",
+      "joinQrAria": "QR code para entrar na partida",
       "errors": {
         "registerFailed": "Não foi possível registrar a TV. Atualize a página.",
         "invalidDisplayToken": "Token de exibição inválido. Peça um novo link de TV ao anfitrião.",

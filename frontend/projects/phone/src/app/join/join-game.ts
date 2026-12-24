@@ -1,6 +1,16 @@
-import { Component, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  DestroyRef,
+  ElementRef,
+  OnInit,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { GameApiService } from 'api';
 import type { SessionInfo } from 'contracts';
@@ -12,17 +22,50 @@ import { TranslatePipe, TranslationKey } from 'ui';
   templateUrl: './join-game.html',
   styleUrl: './join-game.scss',
 })
-export class JoinGameComponent {
+export class JoinGameComponent implements OnInit, AfterViewInit {
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
+
   joinCode = '';
   displayName = '';
   loading = signal(false);
   errorKey = signal<TranslationKey | null>(null);
 
-  constructor(private api: GameApiService, private router: Router) {}
+  private viewInitialized = false;
+  private shouldFocusName = false;
+
+  constructor(
+    private api: GameApiService,
+    private router: Router,
+    private route: ActivatedRoute,
+  ) {}
+
+  ngOnInit() {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      const code = params.get('code');
+      if (!code) return;
+      const sanitized = this.sanitizeCode(code);
+      if (!sanitized) return;
+      this.joinCode = sanitized;
+      if (this.viewInitialized) {
+        this.focusNameInput();
+      } else {
+        this.shouldFocusName = true;
+      }
+    });
+  }
+
+  ngAfterViewInit() {
+    this.viewInitialized = true;
+    if (this.shouldFocusName) {
+      this.shouldFocusName = false;
+      this.focusNameInput();
+    }
+  }
 
   formatCode(event: Event) {
     const input = event.target as HTMLInputElement;
-    input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    input.value = this.sanitizeCode(input.value);
     this.joinCode = input.value;
   }
 
@@ -58,5 +101,13 @@ export class JoinGameComponent {
         }
       },
     });
+  }
+
+  private sanitizeCode(raw: string): string {
+    return raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  }
+
+  private focusNameInput() {
+    this.nameInput()?.nativeElement.focus();
   }
 }

@@ -1,0 +1,13 @@
+@if (svgData(); as svg) {
+  <svg
+    class="qr-svg"
+    [attr.viewBox]="svg.viewBox"
+    [attr.width]="size()"
+    [attr.height]="size()"
+    shape-rendering="crispEdges"
+    role="img"
+    [attr.aria-label]="ariaLabel() || null">
+    <rect width="100%" height="100%" fill="#ffffff" />
+    <path [attr.d]="svg.path" fill="#0f172a" />
+  </svg>
+}

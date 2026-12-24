@@ -7,6 +7,7 @@ import { RealtimeService, resolveWsUrl } from 'realtime';
 import {
   LanguageSwitcherComponent,
   LocalVideoPlayerComponent,
+  QrCodeComponent,
   TranslatePipe,
   TranslationKey,
   YoutubeVideoPlayerComponent,
@@ -14,6 +15,8 @@ import {
 } from 'ui';
 import { UpcomingCarouselComponent } from './upcoming-carousel';
 import { LucideEighthNotes as LucideMusic } from '@lucide/angular';
+
+const JOIN_BASE_URL = 'https://karaogui.duckdns.org/join';
 
 @Component({
   selector: 'app-tv-lobby',
@@ -23,6 +26,7 @@ import { LucideEighthNotes as LucideMusic } from '@lucide/angular';
     YoutubeVideoPlayerComponent,
     UpcomingCarouselComponent,
     LanguageSwitcherComponent,
+    QrCodeComponent,
     TranslatePipe,
     LucideMusic,
   ],
@@ -35,6 +39,12 @@ export class TvLobbyComponent implements OnInit, OnDestroy {
   joinCode: string | null = null;
   displayToken: string | null = null;
   joinCodeDisplay = '';
+  joinCodeValue = signal('');
+
+  readonly joinUrl = computed(() => {
+    const code = this.joinCodeValue().trim();
+    return code ? `${JOIN_BASE_URL}?code=${encodeURIComponent(code)}` : '';
+  });
 
   pairingCode = signal<string | null>(null);
   pairingCodeDisplay = signal('');
@@ -217,7 +227,9 @@ export class TvLobbyComponent implements OnInit, OnDestroy {
     snapReq.subscribe({
       next: (snap) => {
         this.gameId = snap.gameId;
+        this.joinCode = snap.joinCode;
         this.joinCodeDisplay = snap.joinCodeDisplay;
+        this.joinCodeValue.set(snap.joinCode);
         this.rt.applySnapshot(snap);
         this.loaded.set(true);
         this.rt.connect(this.gameId!, this.displayToken!, 'TV');

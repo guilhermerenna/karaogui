@@ -16,8 +16,9 @@
     </div>
     <div class="field">
       <label for="name">{{ 'phone.join.displayNameLabel' | t }}</label>
-      <input id="name" type="text" [(ngModel)]="displayName"
-        [placeholder]="'phone.join.displayNamePlaceholder' | t" maxlength="50" />
+      <input #nameInput id="name" type="text" [(ngModel)]="displayName"
+        [placeholder]="'phone.join.displayNamePlaceholder' | t" maxlength="50"
+        (keydown.enter)="join()" />
     </div>
     <button class="btn btn-primary" [disabled]="!canSubmit() || loading()" (click)="join()">
       {{ (loading() ? 'phone.join.submitting' : 'phone.join.submit') | t }}

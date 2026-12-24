@@ -10,3 +10,4 @@ export * from './lib/app-version';
 export * from './lib/i18n/i18n.service';
 export * from './lib/i18n/translate.pipe';
 export * from './lib/i18n/language-switcher';
+export * from './lib/qr-code/qr-code';

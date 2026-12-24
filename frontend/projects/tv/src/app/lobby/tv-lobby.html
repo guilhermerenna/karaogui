@@ -280,10 +280,19 @@
           </div>
         }
 
-        <!-- BOTTOM: join code -->
+        <!-- BOTTOM: join code + QR code -->
         <div class="tv-join-code-container">
-          <div class="tv-label">{{ 'common.joinCode' | t }}</div>
-          <div class="tv-join-code">{{ joinCodeDisplay }}</div>
+          <div class="tv-join-code-info">
+            <div class="tv-label">{{ 'common.joinCode' | t }}</div>
+            <div class="tv-join-code">{{ joinCodeDisplay }}</div>
+          </div>
+          @if (joinUrl()) {
+            <ui-qr-code
+              class="tv-join-qr"
+              [value]="joinUrl()"
+              [size]="112"
+              [ariaLabel]="'tv.lobby.joinQrAria' | t" />
+          }
         </div>
       </div>
     </div>

@@ -632,19 +632,32 @@
 }
 
 .tv-join-code-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem;
   margin-top: auto;
   padding-top: 1rem;
+  padding-bottom: 1.75rem;
   flex-shrink: 0;
 }
 
+.tv-join-code-info {
+  min-width: 0;
+}
+
 .tv-join-code {
-  font-size: 2.5rem;
+  font-size: 1.85rem;
   font-weight: 900;
-  letter-spacing: .2em;
+  letter-spacing: .12em;
   color: #a5b4fc;
   line-height: 1;
   margin-bottom: 0;
   white-space: nowrap;
+}
+
+.tv-join-qr {
+  flex-shrink: 0;
 }
 
 .tv-progress-track {

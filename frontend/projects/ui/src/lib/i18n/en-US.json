@@ -220,6 +220,7 @@
       "ranking": "Ranking",
       "noScoresYet": "No scores yet",
       "chat": "Chat",
+      "joinQrAria": "QR code to join the game",
       "errors": {
         "registerFailed": "Could not register TV. Please refresh.",
         "invalidDisplayToken": "Invalid display token. Ask the host for a new TV link.",
