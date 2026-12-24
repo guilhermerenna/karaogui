@@ -54,210 +54,210 @@
       }
     },
     "join": {
-      "title": "Join a game",
+      "title": "Entrar em uma partida",
       "codePlaceholder": "ABC123",
-      "displayNameLabel": "Your display name",
-      "displayNamePlaceholder": "e.g. Star Dancer",
-      "submitting": "Joining…",
-      "submit": "Join game",
+      "displayNameLabel": "Seu nome",
+      "displayNamePlaceholder": "por exemplo, Maria",
+      "submitting": "Entrando…",
+      "submit": "Entrar no jogo",
       "errors": {
-        "gameNotFound": "Game not found. Check the code and try again.",
-        "alreadyStarted": "This game has already started.",
-        "failed": "Failed to join. Please try again."
+        "gameNotFound": "Partida não encontrada. Confira o código e tente novamente.",
+        "alreadyStarted": "Esta partida já começou.",
+        "failed": "Erro ao entrar na partida. Tente novamente."
       }
     },
     "lobby": {
-      "playersHeader": "Players ({{count}})",
-      "waitingForPlayers": "Waiting for players to join…",
-      "starting": "Starting…",
-      "startGame": "Start game",
-      "minPlayersWarning": "Need at least 3 players to start ({{count}}/3).",
+      "playersHeader": "Jogadores ({{count}})",
+      "waitingForPlayers": "Aguardando jogadores entrarem…",
+      "starting": "Iniciando…",
+      "startGame": "Iniciar partida",
+      "minPlayersWarning": "É necessário ter pelo menos 3 jogadores para começar ({{count}}/3).",
       "errors": {
-        "notEnoughPlayers": "Need at least 3 players to start.",
-        "alreadyStarted": "Game already started.",
-        "couldNotStart": "Could not start game."
+        "notEnoughPlayers": "É necessário ter pelo menos 3 jogadores para começar.",
+        "alreadyStarted": "A partida já começou.",
+        "couldNotStart": "Não foi possível iniciar a partida."
       }
     },
     "performance": {
-      "title": "Performance",
-      "timeLeft": "Time left: {{seconds}}s",
+      "title": "Apresentação",
+      "timeLeft": "Tempo restante: {{seconds}}s",
       "comments": {
-        "summary": "Comments ({{count}})",
-        "placeholder": "Say something…",
-        "send": "Send",
-        "loadMore": "Load more",
-        "postError": "Could not post comment."
+        "summary": "Comentários ({{count}})",
+        "placeholder": "Diga algo…",
+        "send": "Enviar",
+        "loadMore": "Carregar mais",
+        "postError": "Não foi possível enviar o comentário."
       },
       "confirm": {
-        "title": "You're up! Confirm your slot",
-        "confirming": "Confirming…",
-        "button": "Confirm",
-        "error": "Could not confirm slot."
+        "title": "É a sua vez! Confirme sua vaga",
+        "confirming": "Confirmando…",
+        "button": "Confirmar",
+        "error": "Não foi possível confirmar sua vaga."
       },
       "running": {
-        "youArePerforming": "You're performing!"
+        "youArePerforming": "Você está no palco!"
       },
       "volunteer": {
-        "title": "Open slot available!",
-        "subtitle": "A performer didn't confirm. Volunteer to fill their slot.",
-        "volunteering": "Volunteering…",
-        "button": "Volunteer",
-        "error": "Could not volunteer."
+        "title": "Vaga disponível!",
+        "subtitle": "Um cantor não confirmou. Voluntarie-se para assumir a vaga.",
+        "volunteering": "Assumindo vaga…",
+        "button": "Me voluntariar",
+        "error": "Não foi possível se voluntariar."
       },
       "evaluation": {
-        "title": "Rate this performance",
+        "title": "Avalie esta apresentação",
         "criteria": {
-          "PITCH": "PITCH",
-          "ENERGY": "ENERGY",
-          "STAGE_PRESENCE": "STAGE PRESENCE"
+          "PITCH": "AFINAÇÃO",
+          "ENERGY": "ENERGIA",
+          "STAGE_PRESENCE": "PRESENÇA DE PALCO"
         },
-        "submitting": "Submitting…",
-        "submit": "Submit Evaluation",
-        "submittedToast": "Evaluation submitted!",
-        "dismiss": "Dismiss",
-        "error": "Could not submit evaluation."
+        "submitting": "Enviando…",
+        "submit": "Enviar avaliação",
+        "submittedToast": "Avaliação enviada!",
+        "dismiss": "Fechar",
+        "error": "Não foi possível enviar a avaliação."
       },
       "rating": {
-        "title": "Rate the performance",
-        "overall": "Overall",
-        "submitting": "Submitting…",
-        "submit": "Submit Rating",
-        "submittedBanner": "Rating submitted!",
-        "error": "Could not submit rating."
+        "title": "Avalie a apresentação",
+        "overall": "Nota geral",
+        "submitting": "Enviando…",
+        "submit": "Enviar nota",
+        "submittedBanner": "Nota enviada!",
+        "error": "Não foi possível enviar a nota."
       },
       "endGame": {
-        "title": "What's next?",
-        "description": "Queue another performance below, or end the game.",
-        "ending": "Ending…",
-        "button": "End Game",
-        "error": "Could not end game."
+        "title": "E agora?",
+        "description": "Coloque outra apresentação na fila abaixo ou encerre a partida.",
+        "ending": "Encerrando…",
+        "button": "Encerrar partida",
+        "error": "Não foi possível encerrar a partida."
       },
       "queue": {
-        "summary": "Queue next performance",
-        "searchLabel": "Search the video library",
-        "searchPlaceholder": "Song, artist or video name…",
-        "searching": "Searching…",
-        "noVideos": "No videos yet. Import one below.",
+        "summary": "Adicionar próxima apresentação",
+        "searchLabel": "Buscar na biblioteca de vídeos",
+        "searchPlaceholder": "Música, artista ou nome do vídeo…",
+        "searching": "Buscando…",
+        "noVideos": "Nenhum vídeo ainda. Importe um abaixo.",
         "localBadge": "Local",
-        "removeVideoTitle": "Remove from library",
-        "prevPageAria": "Previous page",
-        "nextPageAria": "Next page",
-        "pageInfo": "Page {{page}}",
-        "importFromFile": "Import From File",
-        "registerVideo": "Register video",
-        "selectPerformers": "Select performers",
-        "performersCountLabel": "Performers:",
-        "performersMax": "max {{max}}",
-        "playerYou": "{{name}} (you)",
-        "queuing": "Queuing…",
-        "submitSelected": "Queue selected video",
-        "submitEmpty": "Select a video to queue",
-        "error": "Could not queue performance."
+        "removeVideoTitle": "Remover da biblioteca",
+        "prevPageAria": "Página anterior",
+        "nextPageAria": "Próxima página",
+        "pageInfo": "Página {{page}}",
+        "importFromFile": "Importar arquivo",
+        "registerVideo": "Registrar vídeo",
+        "selectPerformers": "Selecionar cantores",
+        "performersCountLabel": "Cantores:",
+        "performersMax": "máx. {{max}}",
+        "playerYou": "{{name}} (você)",
+        "queuing": "Adicionando à fila…",
+        "submitSelected": "Adicionar vídeo à fila",
+        "submitEmpty": "Selecione um vídeo para a fila",
+        "error": "Não foi possível adicionar a apresentação à fila."
       },
       "importYoutube": {
-        "title": "Import video to Library",
-        "urlLabel": "YouTube URL",
+        "title": "Importar vídeo para a biblioteca",
+        "urlLabel": "URL do YouTube",
         "urlPlaceholder": "https://youtu.be/...",
-        "songTitleLabel": "Song title (optional)",
-        "songTitlePlaceholder": "e.g. Bohemian Rhapsody",
-        "artistLabel": "Artist (optional)",
-        "artistPlaceholder": "e.g. Queen",
-        "previewHelp": "Does the video load correctly? If so, confirm to add it to the library.",
-        "importing": "Importing…",
-        "confirm": "Confirm import",
-        "preview": "Preview",
-        "invalidUrlError": "Could not parse YouTube URL. Please check the link.",
-        "error": "Could not import video."
+        "songTitleLabel": "Nome da música (opcional)",
+        "songTitlePlaceholder": "ex.: Evidências",
+        "artistLabel": "Artista (opcional)",
+        "artistPlaceholder": "ex.: Chitãozinho & Xororó",
+        "previewHelp": "O vídeo carregou corretamente? Se sim, confirme para adicioná-lo à biblioteca.",
+        "importing": "Importando…",
+        "confirm": "Confirmar importação",
+        "preview": "Pré-visualizar",
+        "invalidUrlError": "Não foi possível ler a URL do YouTube. Verifique o link.",
+        "error": "Não foi possível importar o vídeo."
       },
       "importFile": {
-        "title": "Import from file",
-        "fileLabel": "File",
-        "chooseDifferentFile": "Choose a different file",
-        "chooseFile": "Choose file…",
-        "uploading": "Uploading…",
-        "missingFieldsError": "Please select a file and fill in every field.",
-        "error": "Could not import file."
+        "title": "Importar de arquivo",
+        "fileLabel": "Arquivo",
+        "chooseDifferentFile": "Escolher outro arquivo",
+        "chooseFile": "Escolher arquivo…",
+        "uploading": "Enviando…",
+        "missingFieldsError": "Selecione um arquivo e preencha todos os campos.",
+        "error": "Não foi possível importar o arquivo."
       },
       "registerVideo": {
-        "title": "Register videos",
-        "scanning": "Scanning video folder…",
-        "empty": "No new files found. Everything is already registered.",
-        "registerItemTitle": "Register “{{filename}}”",
-        "registering": "Registering…",
-        "scanError": "Could not scan the video folder.",
-        "registerError": "Could not register video."
+        "title": "Registrar vídeos",
+        "scanning": "Verificando pasta de vídeos…",
+        "empty": "Nenhum arquivo novo encontrado. Tudo já está registrado.",
+        "registerItemTitle": "Registrar “{{filename}}”",
+        "registering": "Registrando…",
+        "scanError": "Não foi possível verificar a pasta de vídeos.",
+        "registerError": "Não foi possível registrar o vídeo."
       },
       "videoFields": {
-        "artist": "Artist",
-        "song": "Song",
-        "duration": "Duration",
-        "durationPlaceholder": "e.g. 3:45",
-        "durationSeconds": "Duration (seconds)",
-        "durationSecondsPlaceholder": "e.g. 225",
-        "language": "Language"
+        "artist": "Artista",
+        "song": "Música",
+        "duration": "Duração",
+        "durationPlaceholder": "ex.: 3:45",
+        "durationSeconds": "Duração (segundos)",
+        "durationSecondsPlaceholder": "ex.: 225",
+        "language": "Idioma"
       },
       "videoLanguages": {
-        "English": "English",
-        "Portuguese": "Portuguese",
-        "Spanish": "Spanish",
-        "French": "French",
-        "Korean": "Korean",
+        "English": "Inglês",
+        "Portuguese": "Português",
+        "Spanish": "Espanhol",
+        "French": "Francês",
+        "Korean": "Coreano",
         "Hindi": "Hindi"
       }
     },
     "results": {
-      "fullRanking": "Full Ranking",
-      "playAgain": "Play Again"
+      "fullRanking": "Ranking completo",
+      "playAgain": "Jogar novamente"
     }
   },
   "tv": {
     "lobby": {
-      "pairingSubtitle": "Enter this code when creating the game",
-      "waitingForHost": "Waiting for host…",
-      "scanToPlay": "Scan the join code to play",
-      "skipped": "Performance skipped",
+      "pairingSubtitle": "Digite este código ao criar a partida",
+      "waitingForHost": "Aguardando o anfitrião…",
+      "scanToPlay": "Use o código de acesso para jogar",
+      "skipped": "Apresentação pulada",
       "ranking": "Ranking",
-      "noScoresYet": "No scores yet",
+      "noScoresYet": "Sem pontuações ainda",
       "chat": "Chat",
       "errors": {
-        "registerFailed": "Could not register TV. Please refresh.",
-        "invalidDisplayToken": "Invalid display token. Ask the host for a new TV link.",
-        "loadFailed": "Could not load game. Please refresh."
+        "registerFailed": "Não foi possível registrar a TV. Atualize a página.",
+        "invalidDisplayToken": "Token de exibição inválido. Peça um novo link de TV ao anfitrião.",
+        "loadFailed": "Não foi possível carregar a partida. Atualize a página."
       },
       "confirm": {
-        "ready": "Ready",
-        "subReady": "Sub ready",
-        "waiting": "Waiting…",
-        "volunteerHint": "Open slot! Grab your phone and volunteer to sing",
-        "confirmHint": "Confirm on your phone to start"
+        "ready": "Pronto",
+        "subReady": "Substituto pronto",
+        "waiting": "Aguardando…",
+        "volunteerHint": "Vaga aberta! Pegue seu celular e voluntarie-se para cantar",
+        "confirmHint": "Confirme no seu celular para começar"
       },
       "running": {
-        "videoUnavailable": "Video unavailable",
-        "waitingForJudges": "Waiting for judges",
-        "evaluateHint": "Evaluate using your phone"
+        "videoUnavailable": "Vídeo indisponível",
+        "waitingForJudges": "Aguardando os jurados",
+        "evaluateHint": "Avalie usando seu celular"
       },
       "judges": {
-        "label": "Judges",
-        "judged": "Judged",
-        "judging": "Judging",
-        "none": "No judges"
+        "label": "Jurados",
+        "judged": "Avaliado",
+        "judging": "Avaliando",
+        "none": "Sem jurados"
       },
       "slotStates": {
-        "PENDING": "PENDING",
-        "CONFIRMED": "CONFIRMED",
-        "REPLACED": "REPLACED",
-        "VACATED": "VACATED"
+        "PENDING": "PENDENTE",
+        "CONFIRMED": "CONFIRMADO",
+        "REPLACED": "SUBSTITUÍDO",
+        "VACATED": "DISPONÍVEL"
       },
       "stateBadge": {
-        "active": "Game in progress",
-        "waiting": "Waiting for host to start"
+        "active": "Partida em andamento",
+        "waiting": "Aguardando o anfitrião iniciar"
       }
     },
     "upcoming": {
-      "ariaLabel": "Up next",
-      "title": "Up Next",
-      "nextBadge": "NEXT",
-      "tbd": "TBD"
+      "ariaLabel": "A seguir",
+      "title": "A seguir",
+      "nextBadge": "PRÓXIMA",
+      "tbd": "A definir"
     }
   }
 }
