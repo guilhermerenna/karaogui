@@ -176,6 +176,7 @@
         "chooseFile": "Choose file…",
         "uploading": "Uploading…",
         "missingFieldsError": "Please select a file and fill in every field.",
+        "fileTooLargeError": "File is too large. Maximum size is {{maxMb}} MB.",
         "error": "Could not import file."
       },
       "registerVideo": {

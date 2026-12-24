@@ -176,6 +176,7 @@
         "chooseFile": "Escolher arquivo…",
         "uploading": "Enviando…",
         "missingFieldsError": "Selecione um arquivo e preencha todos os campos.",
+        "fileTooLargeError": "Arquivo muito grande. O tamanho máximo é {{maxMb}} MB.",
         "error": "Não foi possível importar o arquivo."
       },
       "registerVideo": {

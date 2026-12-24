@@ -13,8 +13,8 @@ spring:
     locations: classpath:db/migration
   servlet:
     multipart:
-      max-file-size: 1GB
-      max-request-size: 1GB
+      max-file-size: 100MB
+      max-request-size: 100MB
 
 management:
   endpoints:

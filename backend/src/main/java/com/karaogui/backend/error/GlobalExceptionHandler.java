@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 class GlobalExceptionHandler {
@@ -45,5 +46,11 @@ class GlobalExceptionHandler {
     ResponseEntity<ApiError.Envelope> unauthorized(UnauthorizedException ex) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(ApiError.of(ex.getCode(), ex.getMessage()).wrap());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ResponseEntity<ApiError.Envelope> payloadTooLarge(MaxUploadSizeExceededException ex) {
+        return ResponseEntity.status(413)
+                .body(ApiError.of("FILE_TOO_LARGE", "File is too large. Maximum size is 100 MB.").wrap());
     }
 }

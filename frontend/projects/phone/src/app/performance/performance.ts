@@ -18,6 +18,8 @@ import type { CommentDto, CriterionScore, SessionInfo, VideoDto } from 'contract
 import { I18nService, TranslatePipe } from 'ui';
 
 const CRITERIA = ['PITCH', 'ENERGY', 'STAGE_PRESENCE'] as const;
+const MAX_LOCAL_VIDEO_MB = 100;
+const MAX_LOCAL_VIDEO_BYTES = MAX_LOCAL_VIDEO_MB * 1024 * 1024;
 
 @Component({
   selector: 'app-performance',
@@ -403,6 +405,16 @@ export class PerformanceComponent implements OnInit, OnDestroy {
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
+    if (file && file.size > MAX_LOCAL_VIDEO_BYTES) {
+      input.value = '';
+      this.fileImportFile = null;
+      this.fileImportName.set('');
+      this.fileImportError.set(
+        this.i18n.t('phone.performance.importFile.fileTooLargeError', { maxMb: MAX_LOCAL_VIDEO_MB }),
+      );
+      return;
+    }
+    this.fileImportError.set('');
     this.fileImportFile = file;
     this.fileImportName.set(file?.name ?? '');
     if (file) this._detectDuration(file);
@@ -438,6 +450,12 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       this.fileImportError.set(this.i18n.t('phone.performance.importFile.missingFieldsError'));
       return;
     }
+    if (this.fileImportFile.size > MAX_LOCAL_VIDEO_BYTES) {
+      this.fileImportError.set(
+        this.i18n.t('phone.performance.importFile.fileTooLargeError', { maxMb: MAX_LOCAL_VIDEO_MB }),
+      );
+      return;
+    }
     this.fileImporting.set(true);
     this.fileImportError.set('');
     this.api.uploadLocalVideo(this.session.token, {
@@ -454,7 +472,13 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.fileImporting.set(false);
-        this.fileImportError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.importFile.error'));
+        if (err.status === 413) {
+          this.fileImportError.set(
+            this.i18n.t('phone.performance.importFile.fileTooLargeError', { maxMb: MAX_LOCAL_VIDEO_MB }),
+          );
+        } else {
+          this.fileImportError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.importFile.error'));
+        }
       },
     });
   }
