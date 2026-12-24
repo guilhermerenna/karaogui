@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
-import { usePlaygroundMode } from 'ui';
+import { I18nService, usePlaygroundMode } from 'ui';
 import { Playground } from './playground';
 
 @Component({
@@ -11,4 +12,12 @@ import { Playground } from './playground';
 })
 export class App {
   protected readonly playground = usePlaygroundMode();
+  private readonly i18n = inject(I18nService);
+  private readonly title = inject(Title);
+
+  constructor() {
+    effect(() => {
+      this.title.setTitle(this.i18n.t('app.tvTitle'));
+    });
+  }
 }

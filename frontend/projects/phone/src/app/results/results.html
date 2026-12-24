@@ -1,7 +1,7 @@
 <div class="page">
   <div class="card results-card">
-    <h2 class="results-title">Game Over</h2>
-    <p class="results-subtitle">Final Standings</p>
+    <h2 class="results-title">{{ 'common.gameOver' | t }}</h2>
+    <p class="results-subtitle">{{ 'common.finalStandings' | t }}</p>
 
     <!-- Cycling top-5 podium -->
     @if (currentPage().length) {
@@ -13,7 +13,7 @@
             [class.rank-3]="entry.rank === 3">
             <span class="podium-medal">{{ medal(entry.rank) }}</span>
             <span class="podium-name">{{ entry.displayName }}</span>
-            <span class="podium-score">{{ entry.score }} pts</span>
+            <span class="podium-score">{{ 'common.points' | t:{ points: entry.score } }}</span>
           </div>
         }
       </div>
@@ -28,7 +28,7 @@
     }
 
     <!-- Full ranking table -->
-    <h3 class="full-ranking-title">Full Ranking</h3>
+    <h3 class="full-ranking-title">{{ 'phone.results.fullRanking' | t }}</h3>
     <ul class="full-ranking-list">
       @for (entry of rt.ranking$(); track entry.rank) {
         <li class="ranking-row">
@@ -41,7 +41,7 @@
 
     <div class="actions-center">
       <a href="/" class="btn btn-primary btn-play-again">
-        Play Again
+        {{ 'phone.results.playAgain' | t }}
       </a>
     </div>
   </div>

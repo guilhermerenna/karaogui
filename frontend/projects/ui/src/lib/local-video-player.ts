@@ -12,10 +12,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { GameApiService } from 'api';
+import { TranslatePipe } from './i18n/translate.pipe';
 
 @Component({
   selector: 'ui-local-video-player',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslatePipe],
   templateUrl: './local-video-player.html',
   styleUrl: './local-video-player.scss',
 })

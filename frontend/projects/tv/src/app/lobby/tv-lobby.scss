@@ -744,10 +744,17 @@
   .judged & { color: #86efac; }
 }
 
-.tv-app-version {
+.tv-corner-meta {
   position: fixed;
   bottom: .75rem;
   right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  z-index: 20;
+}
+
+.tv-app-version {
   font-size: .75rem;
   color: #475569;
   pointer-events: none;

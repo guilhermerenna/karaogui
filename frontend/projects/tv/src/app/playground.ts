@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 import { GameApiService } from 'api';
 import type { CommentDto, GameSnapshotDto, ScoreResultDto } from 'contracts';
 import { RealtimeService } from 'realtime';
+import { LanguageSwitcherComponent } from 'ui';
 import { TvLobbyComponent } from './lobby/tv-lobby';
 import {
   PlaygroundScenario,
@@ -38,7 +39,7 @@ class MockRealtimeService extends RealtimeService {
 @Component({
   selector: 'app-playground',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TvLobbyComponent],
+  imports: [TvLobbyComponent, LanguageSwitcherComponent],
   providers: [
     MockRealtimeService,
     { provide: RealtimeService, useExisting: MockRealtimeService },

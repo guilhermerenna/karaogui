@@ -1,0 +1,263 @@
+{
+  "app": {
+    "phoneTitle": "Celular",
+    "tvTitle": "TV"
+  },
+  "common": {
+    "appName": "KaraoGUI",
+    "back": "Voltar",
+    "backWithArrow": "← Voltar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "submit": "Confirmar",
+    "add": "Adicionar",
+    "noSession": "Sessão não encontrada.",
+    "goBack": "Voltar",
+    "hostBadge": "Organizar uma sessão",
+    "joinCode": "Código de acesso",
+    "loading": "Carregando…",
+    "points": "{{points}} pts",
+    "secondsShort": "{{seconds}}s",
+    "karaokeFallback": "Karaoke",
+    "performers": "Cantores",
+    "players": "Jogadores",
+    "results": "Resultados",
+    "gameOver": "Fim",
+    "finalStandings": "Classificação final",
+    "waitingForNextPerformance": "Aguardando próxima apresentação…"
+  },
+  "ui": {
+    "videoPlayer": {
+      "clickToStart": "Clique para iniciar"
+    },
+    "languageSwitcher": {
+      "ariaLabel": "Idioma"
+    }
+  },
+  "phone": {
+    "home": {
+      "createGame": "Criar uma partida",
+      "joinGame": "Entrar em uma partida"
+    },
+    "create": {
+      "title": "Criar uma partida",
+      "tvCodeLabel": "Código da partida",
+      "tvCodePlaceholder": "Código exibido na TV",
+      "tvCodeHelp": "Digite o código mostrado na sua TV.",
+      "displayNameLabel": "Seu nome",
+      "displayNamePlaceholder": "por exemplo, Joãozinho",
+      "submitting": "Criando…",
+      "submit": "Criar jogo",
+      "errors": {
+        "tvCodeNotFound": "Partida não encontrada com esse código. Cheque seu código e tente novamente.",
+        "failed": "Erro ao criar jogo. Tente novamente."
+      }
+    },
+    "join": {
+      "title": "Join a game",
+      "codePlaceholder": "ABC123",
+      "displayNameLabel": "Your display name",
+      "displayNamePlaceholder": "e.g. Star Dancer",
+      "submitting": "Joining…",
+      "submit": "Join game",
+      "errors": {
+        "gameNotFound": "Game not found. Check the code and try again.",
+        "alreadyStarted": "This game has already started.",
+        "failed": "Failed to join. Please try again."
+      }
+    },
+    "lobby": {
+      "playersHeader": "Players ({{count}})",
+      "waitingForPlayers": "Waiting for players to join…",
+      "starting": "Starting…",
+      "startGame": "Start game",
+      "minPlayersWarning": "Need at least 3 players to start ({{count}}/3).",
+      "errors": {
+        "notEnoughPlayers": "Need at least 3 players to start.",
+        "alreadyStarted": "Game already started.",
+        "couldNotStart": "Could not start game."
+      }
+    },
+    "performance": {
+      "title": "Performance",
+      "timeLeft": "Time left: {{seconds}}s",
+      "comments": {
+        "summary": "Comments ({{count}})",
+        "placeholder": "Say something…",
+        "send": "Send",
+        "loadMore": "Load more",
+        "postError": "Could not post comment."
+      },
+      "confirm": {
+        "title": "You're up! Confirm your slot",
+        "confirming": "Confirming…",
+        "button": "Confirm",
+        "error": "Could not confirm slot."
+      },
+      "running": {
+        "youArePerforming": "You're performing!"
+      },
+      "volunteer": {
+        "title": "Open slot available!",
+        "subtitle": "A performer didn't confirm. Volunteer to fill their slot.",
+        "volunteering": "Volunteering…",
+        "button": "Volunteer",
+        "error": "Could not volunteer."
+      },
+      "evaluation": {
+        "title": "Rate this performance",
+        "criteria": {
+          "PITCH": "PITCH",
+          "ENERGY": "ENERGY",
+          "STAGE_PRESENCE": "STAGE PRESENCE"
+        },
+        "submitting": "Submitting…",
+        "submit": "Submit Evaluation",
+        "submittedToast": "Evaluation submitted!",
+        "dismiss": "Dismiss",
+        "error": "Could not submit evaluation."
+      },
+      "rating": {
+        "title": "Rate the performance",
+        "overall": "Overall",
+        "submitting": "Submitting…",
+        "submit": "Submit Rating",
+        "submittedBanner": "Rating submitted!",
+        "error": "Could not submit rating."
+      },
+      "endGame": {
+        "title": "What's next?",
+        "description": "Queue another performance below, or end the game.",
+        "ending": "Ending…",
+        "button": "End Game",
+        "error": "Could not end game."
+      },
+      "queue": {
+        "summary": "Queue next performance",
+        "searchLabel": "Search the video library",
+        "searchPlaceholder": "Song, artist or video name…",
+        "searching": "Searching…",
+        "noVideos": "No videos yet. Import one below.",
+        "localBadge": "Local",
+        "removeVideoTitle": "Remove from library",
+        "prevPageAria": "Previous page",
+        "nextPageAria": "Next page",
+        "pageInfo": "Page {{page}}",
+        "importFromFile": "Import From File",
+        "registerVideo": "Register video",
+        "selectPerformers": "Select performers",
+        "performersCountLabel": "Performers:",
+        "performersMax": "max {{max}}",
+        "playerYou": "{{name}} (you)",
+        "queuing": "Queuing…",
+        "submitSelected": "Queue selected video",
+        "submitEmpty": "Select a video to queue",
+        "error": "Could not queue performance."
+      },
+      "importYoutube": {
+        "title": "Import video to Library",
+        "urlLabel": "YouTube URL",
+        "urlPlaceholder": "https://youtu.be/...",
+        "songTitleLabel": "Song title (optional)",
+        "songTitlePlaceholder": "e.g. Bohemian Rhapsody",
+        "artistLabel": "Artist (optional)",
+        "artistPlaceholder": "e.g. Queen",
+        "previewHelp": "Does the video load correctly? If so, confirm to add it to the library.",
+        "importing": "Importing…",
+        "confirm": "Confirm import",
+        "preview": "Preview",
+        "invalidUrlError": "Could not parse YouTube URL. Please check the link.",
+        "error": "Could not import video."
+      },
+      "importFile": {
+        "title": "Import from file",
+        "fileLabel": "File",
+        "chooseDifferentFile": "Choose a different file",
+        "chooseFile": "Choose file…",
+        "uploading": "Uploading…",
+        "missingFieldsError": "Please select a file and fill in every field.",
+        "error": "Could not import file."
+      },
+      "registerVideo": {
+        "title": "Register videos",
+        "scanning": "Scanning video folder…",
+        "empty": "No new files found. Everything is already registered.",
+        "registerItemTitle": "Register “{{filename}}”",
+        "registering": "Registering…",
+        "scanError": "Could not scan the video folder.",
+        "registerError": "Could not register video."
+      },
+      "videoFields": {
+        "artist": "Artist",
+        "song": "Song",
+        "duration": "Duration",
+        "durationPlaceholder": "e.g. 3:45",
+        "durationSeconds": "Duration (seconds)",
+        "durationSecondsPlaceholder": "e.g. 225",
+        "language": "Language"
+      },
+      "videoLanguages": {
+        "English": "English",
+        "Portuguese": "Portuguese",
+        "Spanish": "Spanish",
+        "French": "French",
+        "Korean": "Korean",
+        "Hindi": "Hindi"
+      }
+    },
+    "results": {
+      "fullRanking": "Full Ranking",
+      "playAgain": "Play Again"
+    }
+  },
+  "tv": {
+    "lobby": {
+      "pairingSubtitle": "Enter this code when creating the game",
+      "waitingForHost": "Waiting for host…",
+      "scanToPlay": "Scan the join code to play",
+      "skipped": "Performance skipped",
+      "ranking": "Ranking",
+      "noScoresYet": "No scores yet",
+      "chat": "Chat",
+      "errors": {
+        "registerFailed": "Could not register TV. Please refresh.",
+        "invalidDisplayToken": "Invalid display token. Ask the host for a new TV link.",
+        "loadFailed": "Could not load game. Please refresh."
+      },
+      "confirm": {
+        "ready": "Ready",
+        "subReady": "Sub ready",
+        "waiting": "Waiting…",
+        "volunteerHint": "Open slot! Grab your phone and volunteer to sing",
+        "confirmHint": "Confirm on your phone to start"
+      },
+      "running": {
+        "videoUnavailable": "Video unavailable",
+        "waitingForJudges": "Waiting for judges",
+        "evaluateHint": "Evaluate using your phone"
+      },
+      "judges": {
+        "label": "Judges",
+        "judged": "Judged",
+        "judging": "Judging",
+        "none": "No judges"
+      },
+      "slotStates": {
+        "PENDING": "PENDING",
+        "CONFIRMED": "CONFIRMED",
+        "REPLACED": "REPLACED",
+        "VACATED": "VACATED"
+      },
+      "stateBadge": {
+        "active": "Game in progress",
+        "waiting": "Waiting for host to start"
+      }
+    },
+    "upcoming": {
+      "ariaLabel": "Up next",
+      "title": "Up Next",
+      "nextBadge": "NEXT",
+      "tbd": "TBD"
+    }
+  }
+}

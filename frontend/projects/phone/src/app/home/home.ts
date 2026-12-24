@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { formatAppVersion } from 'ui';
+import { LanguageSwitcherComponent, TranslatePipe, formatAppVersion } from 'ui';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe, LanguageSwitcherComponent],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

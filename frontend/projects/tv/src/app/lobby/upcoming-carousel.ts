@@ -4,10 +4,12 @@ import {
   OnDestroy,
   OnInit,
   computed,
+  inject,
   input,
   signal,
 } from '@angular/core';
 import type { QueuedPerformanceDto } from 'contracts';
+import { I18nService, TranslatePipe } from 'ui';
 
 const PAGE_SIZE = 2;
 const CYCLE_INTERVAL_MS = 5000;
@@ -20,10 +22,12 @@ export interface UpcomingCard {
 @Component({
   selector: 'app-upcoming-carousel',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslatePipe],
   templateUrl: './upcoming-carousel.html',
   styleUrl: './upcoming-carousel.scss',
 })
 export class UpcomingCarouselComponent implements OnInit, OnDestroy {
+  private readonly i18n = inject(I18nService);
   readonly items = input.required<QueuedPerformanceDto[]>();
 
   private readonly _pageIndex = signal(0);
@@ -56,10 +60,10 @@ export class UpcomingCarouselComponent implements OnInit, OnDestroy {
   }
 
   songLabel(item: QueuedPerformanceDto): string {
-    return item.songTitle?.trim() || item.videoName?.trim() || 'Karaoke';
+    return item.songTitle?.trim() || item.videoName?.trim() || this.i18n.t('common.karaokeFallback');
   }
 
   singersLabel(item: QueuedPerformanceDto): string {
-    return item.performerNames.length ? item.performerNames.join(', ') : 'TBD';
+    return item.performerNames.length ? item.performerNames.join(', ') : this.i18n.t('tv.upcoming.tbd');
   }
 }

@@ -7,8 +7,15 @@
   text-decoration: none;
 }
 
-.home-version {
+.home-footer {
   margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+}
+
+.home-version {
   text-align: center;
   font-size: .75rem;
   color: #9ca3af;

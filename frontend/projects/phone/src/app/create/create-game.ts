@@ -3,10 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { GameApiService } from 'api';
 import type { SessionInfo } from 'contracts';
+import { TranslatePipe, TranslationKey } from 'ui';
 
 @Component({
   selector: 'app-create-game',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, TranslatePipe],
   templateUrl: './create-game.html',
   styleUrl: './create-game.scss',
 })
@@ -14,7 +15,7 @@ export class CreateGameComponent {
   displayName = '';
   tvCode = '';
   loading = signal(false);
-  error = signal('');
+  errorKey = signal<TranslationKey | null>(null);
 
   constructor(private api: GameApiService, private router: Router) {}
 
@@ -29,7 +30,7 @@ export class CreateGameComponent {
   create() {
     if (!this.displayName.trim() || !this.normalizedTvCode) return;
     this.loading.set(true);
-    this.error.set('');
+    this.errorKey.set(null);
     this.api.createGame(this.displayName.trim(), this.normalizedTvCode).subscribe({
       next: (res) => {
         const session: SessionInfo = {
@@ -46,9 +47,9 @@ export class CreateGameComponent {
       error: (err) => {
         this.loading.set(false);
         if (err.status === 404) {
-          this.error.set('TV code not found. Check the code on the TV screen.');
+          this.errorKey.set('phone.create.errors.tvCodeNotFound');
         } else {
-          this.error.set('Failed to create game. Please try again.');
+          this.errorKey.set('phone.create.errors.failed');
         }
       },
     });

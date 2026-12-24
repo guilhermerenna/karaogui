@@ -15,13 +15,14 @@ import { LucideChevronLeft, LucideChevronRight, LucideEighthNotes as LucideMusic
 import { GameApiService } from 'api';
 import { RealtimeService } from 'realtime';
 import type { CommentDto, CriterionScore, SessionInfo, VideoDto } from 'contracts';
+import { I18nService, TranslatePipe } from 'ui';
 
 const CRITERIA = ['PITCH', 'ENERGY', 'STAGE_PRESENCE'] as const;
 
 @Component({
   selector: 'app-performance',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, LucideChevronLeft, LucideChevronRight, LucideMusic],
+  imports: [FormsModule, LucideChevronLeft, LucideChevronRight, LucideMusic, TranslatePipe],
   templateUrl: './performance.html',
   styleUrl: './performance.scss',
 })
@@ -158,7 +159,13 @@ export class PerformanceComponent implements OnInit, OnDestroy {
     return perf.slots.some(s => s.state === 'PENDING');
   });
 
-  constructor(public rt: RealtimeService, private api: GameApiService, public router: Router, private sanitizer: DomSanitizer) {
+  constructor(
+    public rt: RealtimeService,
+    private api: GameApiService,
+    public router: Router,
+    private sanitizer: DomSanitizer,
+    private i18n: I18nService,
+  ) {
     effect(() => {
       if (this.rt.gameEnded$()) {
         this.router.navigate(['/results']);
@@ -342,7 +349,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
     if (!this.importUrl) return;
     const id = this._extractYoutubeId(this.importUrl);
     if (!id) {
-      this.importError.set('Could not parse YouTube URL. Please check the link.');
+      this.importError.set(this.i18n.t('phone.performance.importYoutube.invalidUrlError'));
       return;
     }
     this.importError.set('');
@@ -371,7 +378,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.importing.set(false);
-        this.importError.set(err.error?.error?.message ?? 'Could not import video.');
+        this.importError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.importYoutube.error'));
       },
     });
   }
@@ -428,7 +435,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
     const duration = this.fileDuration().trim();
     const language = this.fileLanguage;
     if (!this.fileImportFile || !artist || !song || !duration || !language) {
-      this.fileImportError.set('Please select a file and fill in every field.');
+      this.fileImportError.set(this.i18n.t('phone.performance.importFile.missingFieldsError'));
       return;
     }
     this.fileImporting.set(true);
@@ -447,7 +454,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.fileImporting.set(false);
-        this.fileImportError.set(err.error?.error?.message ?? 'Could not import file.');
+        this.fileImportError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.importFile.error'));
       },
     });
   }
@@ -478,7 +485,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.scanning.set(false);
-        this.scanError.set(err.error?.error?.message ?? 'Could not scan the video folder.');
+        this.scanError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.registerVideo.scanError'));
       },
     });
   }
@@ -523,7 +530,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.registering.set(false);
-        this.registerError.set(err.error?.error?.message ?? 'Could not register video.');
+        this.registerError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.registerVideo.registerError'));
       },
     });
   }
@@ -546,7 +553,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.queuing.set(false);
-        this.queueError.set(err.error?.error?.message ?? 'Could not queue performance.');
+        this.queueError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.queue.error'));
       },
     });
   }
@@ -574,7 +581,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       next: () => this.confirming.set(false),
       error: (err: HttpErrorResponse) => {
         this.confirming.set(false);
-        this.actionError.set(err.error?.error?.message ?? 'Could not confirm slot.');
+        this.actionError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.confirm.error'));
       },
     });
   }
@@ -589,7 +596,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       next: () => this.volunteering.set(false),
       error: (err: HttpErrorResponse) => {
         this.volunteering.set(false);
-        this.actionError.set(err.error?.error?.message ?? 'Could not volunteer.');
+        this.actionError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.volunteer.error'));
       },
     });
   }
@@ -613,7 +620,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.submittingEval.set(false);
-        this.actionError.set(err.error?.error?.message ?? 'Could not submit evaluation.');
+        this.actionError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.evaluation.error'));
       },
     });
   }
@@ -638,7 +645,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.submittingRating.set(false);
-        this.actionError.set(err.error?.error?.message ?? 'Could not submit rating.');
+        this.actionError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.rating.error'));
       },
     });
   }
@@ -651,7 +658,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       next: () => this.endingGame.set(false),
       error: (err: HttpErrorResponse) => {
         this.endingGame.set(false);
-        this.endGameError.set(err.error?.error?.message ?? 'Could not end game.');
+        this.endGameError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.endGame.error'));
       },
     });
   }
@@ -668,7 +675,7 @@ export class PerformanceComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         this.postingComment.set(false);
-        this.commentError.set(err.error?.error?.message ?? 'Could not post comment.');
+        this.commentError.set(err.error?.error?.message ?? this.i18n.t('phone.performance.comments.postError'));
       },
     });
   }

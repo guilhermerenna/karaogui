@@ -4,14 +4,28 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Client, IMessage } from '@stomp/stompjs';
 import { GameApiService } from 'api';
 import { RealtimeService, resolveWsUrl } from 'realtime';
-import { LocalVideoPlayerComponent, YoutubeVideoPlayerComponent, formatAppVersion } from 'ui';
+import {
+  LanguageSwitcherComponent,
+  LocalVideoPlayerComponent,
+  TranslatePipe,
+  TranslationKey,
+  YoutubeVideoPlayerComponent,
+  formatAppVersion,
+} from 'ui';
 import { UpcomingCarouselComponent } from './upcoming-carousel';
 import { LucideEighthNotes as LucideMusic } from '@lucide/angular';
 
 @Component({
   selector: 'app-tv-lobby',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LocalVideoPlayerComponent, YoutubeVideoPlayerComponent, UpcomingCarouselComponent, LucideMusic],
+  imports: [
+    LocalVideoPlayerComponent,
+    YoutubeVideoPlayerComponent,
+    UpcomingCarouselComponent,
+    LanguageSwitcherComponent,
+    TranslatePipe,
+    LucideMusic,
+  ],
   templateUrl: './tv-lobby.html',
   styleUrl: './tv-lobby.scss',
 })
@@ -28,7 +42,7 @@ export class TvLobbyComponent implements OnInit, OnDestroy {
   private pairingClient: Client | null = null;
   private pairingPollHandle: ReturnType<typeof setInterval> | null = null;
   loaded = signal(false);
-  error = signal('');
+  errorKey = signal<TranslationKey | null>(null);
   secondsLeft = signal(0);
   volunteerSecondsLeft = signal(0);
   volunteerPhase = signal(false);
@@ -188,14 +202,14 @@ export class TvLobbyComponent implements OnInit, OnDestroy {
         }, 2000);
       },
       error: () => {
-        this.error.set('Could not register TV. Please refresh.');
+        this.errorKey.set('tv.lobby.errors.registerFailed');
       },
     });
   }
 
   private _loadAndConnect() {
     if (!this.displayToken) return;
-    this.error.set('');
+    this.errorKey.set(null);
     const snapReq = this.joinCode
       ? this.api.getSnapshotByCode(this.joinCode, this.displayToken)
       : this.api.getSnapshot(this.gameId!, this.displayToken);
@@ -210,9 +224,9 @@ export class TvLobbyComponent implements OnInit, OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         if (err.status === 403 || err.status === 401) {
-          this.error.set('Invalid display token. Ask the host for a new TV link.');
+          this.errorKey.set('tv.lobby.errors.invalidDisplayToken');
         } else {
-          this.error.set('Could not load game. Please refresh.');
+          this.errorKey.set('tv.lobby.errors.loadFailed');
         }
       },
     });

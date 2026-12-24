@@ -13,7 +13,7 @@
   @if (autoplayBlocked()) {
     <button type="button" class="autoplay-overlay" (click)="resumePlayback()">
       <span class="autoplay-icon">▶</span>
-      <span>Click to start playback</span>
+      <span>{{ 'ui.videoPlayer.clickToStart' | t }}</span>
     </button>
   }
 </div>

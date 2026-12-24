@@ -1,14 +1,17 @@
 <div class="page">
   <div class="card">
-    <h1 class="home-title">KaraoGUI</h1>
+    <h1 class="home-title">{{ 'common.appName' | t }}</h1>
     <div class="btn-stack">
       <a routerLink="/create" class="btn btn-primary home-btn">
-        Create a game
+        {{ 'phone.home.createGame' | t }}
       </a>
       <a routerLink="/join" class="btn btn-secondary home-btn">
-        Join a game
+        {{ 'phone.home.joinGame' | t }}
       </a>
     </div>
-    <div class="home-version">{{ appVersion }}</div>
+    <div class="home-footer">
+      <ui-language-switcher theme="light" />
+      <div class="home-version">{{ appVersion }}</div>
+    </div>
   </div>
 </div>

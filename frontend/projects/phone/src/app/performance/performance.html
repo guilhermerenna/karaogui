@@ -1,31 +1,31 @@
 <div class="page">
   <!-- FLOATING BACK BUTTON -->
-  <button class="btn-back" (click)="router.navigate(['/'])">← Back</button>
+  <button class="btn-back" (click)="router.navigate(['/'])">{{ 'common.backWithArrow' | t }}</button>
 
   <div class="card card-wide">
 
     @if (!session) {
-      <p class="error-msg">No session found. <a href="/">Go back</a></p>
+      <p class="error-msg">{{ 'common.noSession' | t }} <a href="/">{{ 'common.goBack' | t }}</a></p>
     } @else {
       <div class="header-row">
-        <h2>Performance</h2>
+        <h2>{{ 'phone.performance.title' | t }}</h2>
         <span class="user-name">{{ session.displayName }}</span>
       </div>
 
       <!-- COMMENTS (visible when game is ACTIVE, hidden for judges during a performance) -->
       @if (rt.gameState$() === 'ACTIVE' && !isJudge()) {
         <details class="comments-section" open>
-          <summary class="comments-summary">Comments ({{ rt.comments$().length }})</summary>
+          <summary class="comments-summary">{{ 'phone.performance.comments.summary' | t:{ count: rt.comments$().length } }}</summary>
           <div class="comments-content">
 
             <!-- Post form -->
             <div class="comment-post-form">
               <textarea [(ngModel)]="commentBody" maxlength="280" rows="3"
-                placeholder="Say something…"
+                [placeholder]="'phone.performance.comments.placeholder' | t"
                 class="comment-textarea"></textarea>
               <button class="btn btn-primary comment-send-btn"
                 [disabled]="postingComment() || !commentBody.trim()" (click)="postComment()">
-                Send
+                {{ 'phone.performance.comments.send' | t }}
               </button>
             </div>
             @if (commentError()) { <p class="error-msg comment-error">{{ commentError() }}</p> }
@@ -47,7 +47,7 @@
 
             @if (canLoadMore()) {
               <button class="btn load-more-btn" (click)="loadMoreComments()">
-                Load more
+                {{ 'phone.performance.comments.loadMore' | t }}
               </button>
             }
           </div>
@@ -57,7 +57,7 @@
       <!-- NO ACTIVE PERFORMANCE -->
       @if (rt.currentPerformance$() === null) {
         <div class="no-performance">
-          Waiting for next performance…
+          {{ 'common.waitingForNextPerformance' | t }}
         </div>
       } @else {
         @let perf = rt.currentPerformance$()!;
@@ -65,12 +65,12 @@
         <!-- PERFORMER — PENDING (must confirm) -->
         @if (mySlot() && mySlot()!.state === 'PENDING' && perf.state === 'CONFIRMING') {
           <div class="banner banner-pending">
-            <div class="banner-title">You're up! Confirm your slot</div>
+            <div class="banner-title">{{ 'phone.performance.confirm.title' | t }}</div>
             <div class="banner-subtitle">
-              Time left: {{ secondsLeft() }}s
+              {{ 'phone.performance.timeLeft' | t:{ seconds: secondsLeft() } }}
             </div>
             <button class="btn btn-primary" [disabled]="confirming()" (click)="confirmSlot()">
-              {{ confirming() ? 'Confirming…' : 'Confirm' }}
+              {{ (confirming() ? 'phone.performance.confirm.confirming' : 'phone.performance.confirm.button') | t }}
             </button>
             @if (actionError()) { <p class="error-msg action-error">{{ actionError() }}</p> }
           </div>
@@ -79,18 +79,18 @@
         <!-- PERFORMER — CONFIRMED or RUNNING -->
         @if (mySlot() && (mySlot()!.state === 'CONFIRMED' || mySlot()!.state === 'REPLACED') && perf.state === 'RUNNING') {
           <div class="banner banner-running">
-            <div class="banner-highlight">You're performing!</div>
+            <div class="banner-highlight">{{ 'phone.performance.running.youArePerforming' | t }}</div>
           </div>
         }
 
         <!-- VOLUNTEER PANEL -->
         @if (!mySlot() && perf.state === 'CONFIRMING' && replacementOpen() && hasPendingSlots()) {
           <div class="banner banner-volunteer">
-            <div class="banner-title">Open slot available!</div>
-            <div class="banner-subtitle">A performer didn't confirm. Volunteer to fill their slot.</div>
-            <div class="banner-subtitle">Time left: {{ volunteerSecondsLeft() }}s</div>
+            <div class="banner-title">{{ 'phone.performance.volunteer.title' | t }}</div>
+            <div class="banner-subtitle">{{ 'phone.performance.volunteer.subtitle' | t }}</div>
+            <div class="banner-subtitle">{{ 'phone.performance.timeLeft' | t:{ seconds: volunteerSecondsLeft() } }}</div>
             <button class="btn btn-primary" [disabled]="volunteering()" (click)="volunteerSlot()">
-              {{ volunteering() ? 'Volunteering…' : 'Volunteer' }}
+              {{ (volunteering() ? 'phone.performance.volunteer.volunteering' : 'phone.performance.volunteer.button') | t }}
             </button>
             @if (actionError()) { <p class="error-msg action-error">{{ actionError() }}</p> }
           </div>
@@ -99,59 +99,59 @@
         <!-- JUDGE EVAL FORM -->
         @if (isJudge() && perf.state === 'RUNNING' && !evalSubmitted()) {
           <div class="eval-form">
-            <h3 class="section-title">Rate this performance</h3>
+            <h3 class="section-title">{{ 'phone.performance.evaluation.title' | t }}</h3>
             @for (c of criteria; track c) {
               <div class="range-group">
                 <label class="range-label">
-                  <span>{{ c.replace('_', ' ') }}</span>
+                  <span>{{ ('phone.performance.evaluation.criteria.' + c) | t }}</span>
                   <strong>{{ evalScores[c] }}</strong>
                 </label>
                 <input type="range" min="1" max="10" [(ngModel)]="evalScores[c]" class="range-input" />
               </div>
             }
             <button class="btn btn-primary" [disabled]="submittingEval()" (click)="submitEvaluation()">
-              {{ submittingEval() ? 'Submitting…' : 'Submit Evaluation' }}
+              {{ (submittingEval() ? 'phone.performance.evaluation.submitting' : 'phone.performance.evaluation.submit') | t }}
             </button>
             @if (actionError()) { <p class="error-msg action-error">{{ actionError() }}</p> }
           </div>
         }
         @if (isJudge() && evalToastVisible()) {
           <div class="toast-popup">
-            <div class="toast-title">Evaluation submitted!</div>
-            <button class="toast-dismiss-btn" (click)="dismissEval()">Dismiss</button>
+            <div class="toast-title">{{ 'phone.performance.evaluation.submittedToast' | t }}</div>
+            <button class="toast-dismiss-btn" (click)="dismissEval()">{{ 'phone.performance.evaluation.dismiss' | t }}</button>
           </div>
         }
 
         <!-- AUDIENCE RATING -->
         @if (!isJudge() && !mySlot() && perf.state === 'RUNNING' && !ratingSubmitted()) {
           <div class="rating-form">
-            <h3 class="section-title">Rate the performance</h3>
+            <h3 class="section-title">{{ 'phone.performance.rating.title' | t }}</h3>
             <label class="range-label">
-              <span>Overall</span>
+              <span>{{ 'phone.performance.rating.overall' | t }}</span>
               <strong>{{ overallScore() }}</strong>
             </label>
             <input type="range" min="1" max="10" [ngModel]="overallScore()" (ngModelChange)="overallScore.set($event)" class="range-input audience-range" />
             <button class="btn btn-primary" [disabled]="submittingRating()" (click)="submitRating()">
-              {{ submittingRating() ? 'Submit Rating' : 'Submit Rating' }}
+              {{ (submittingRating() ? 'phone.performance.rating.submitting' : 'phone.performance.rating.submit') | t }}
             </button>
             @if (actionError()) { <p class="error-msg action-error">{{ actionError() }}</p> }
           </div>
         }
         @if (!isJudge() && !mySlot() && ratingSubmitted()) {
           <div class="rating-submitted-banner">
-            Rating submitted!
+            {{ 'phone.performance.rating.submittedBanner' | t }}
           </div>
         }
 
         <!-- SCOREBOARD (LOCKED) -->
         @if (perf.state === 'LOCKED') {
           <div class="scoreboard-section">
-            <h3 class="section-title">Results</h3>
+            <h3 class="section-title">{{ 'common.results' | t }}</h3>
             <ul class="score-list">
               @for (s of rt.lockedScores$(); track s.playerId) {
                 <li class="score-item">
                   <span>{{ s.displayName }}</span>
-                  <span class="score-points">{{ s.points }} pts</span>
+                  <span class="score-points">{{ 'common.points' | t:{ points: s.points } }}</span>
                 </li>
               }
             </ul>
@@ -160,10 +160,10 @@
           <!-- END-GAME PROMPT — only when queue is empty and game not over -->
           @if (!rt.queueNonEmpty$() && !rt.gameEnded$()) {
             <div class="endgame-prompt">
-              <div class="endgame-title">What's next?</div>
-              <p class="endgame-text">Queue another performance below, or end the game.</p>
+              <div class="endgame-title">{{ 'phone.performance.endGame.title' | t }}</div>
+              <p class="endgame-text">{{ 'phone.performance.endGame.description' | t }}</p>
               <button class="btn btn-danger" [disabled]="endingGame()" (click)="endGame()">
-                {{ endingGame() ? 'Ending…' : 'End Game' }}
+                {{ (endingGame() ? 'phone.performance.endGame.ending' : 'phone.performance.endGame.button') | t }}
               </button>
               @if (endGameError()) { <p class="error-msg action-error">{{ endGameError() }}</p> }
             </div>
@@ -172,7 +172,7 @@
 
         <!-- SLOT STATUS -->
         <div class="slots-container">
-          <div class="slots-label">Performers</div>
+          <div class="slots-label">{{ 'common.performers' | t }}</div>
           <div class="slots-list">
             @for (slot of perf.slots; track slot.slotId) {
               <div class="slot-badge"
@@ -187,20 +187,20 @@
 
       <!-- QUEUE FORM (visible to all players) -->
       <details [attr.open]="rt.currentPerformance$() === null ? '' : null">
-        <summary class="queue-summary">Queue next performance</summary>
+        <summary class="queue-summary">{{ 'phone.performance.queue.summary' | t }}</summary>
         <div class="queue-content">
 
           <!-- SEARCH BAR -->
-          <label class="search-label">Search the video library</label>
+          <label class="search-label">{{ 'phone.performance.queue.searchLabel' | t }}</label>
           <input class="search-input" type="search" [ngModel]="searchQuery()" (ngModelChange)="onSearchInput($event)"
-            placeholder="Song, artist or video name…" />
+            [placeholder]="'phone.performance.queue.searchPlaceholder' | t" />
 
           <!-- RESULTS -->
           @if (searching()) {
-            <div class="search-status-text">Searching…</div>
+            <div class="search-status-text">{{ 'phone.performance.queue.searching' | t }}</div>
           } @else if (videoResults().length === 0) {
             <div class="search-status-text">
-              No videos yet. Import one below.
+              {{ 'phone.performance.queue.noVideos' | t }}
             </div>
           } @else {
             <div class="video-results-list">
@@ -218,14 +218,14 @@
                   <div class="video-info">
                     <div class="video-title-row">
                       @if (v.songTitle) { <div class="video-title">{{ v.songTitle }}</div> }
-                      @if (v.hasLocalFile) { <span class="badge-local">Local</span> }
+                      @if (v.hasLocalFile) { <span class="badge-local">{{ 'phone.performance.queue.localBadge' | t }}</span> }
                     </div>
                     @if (v.artist) { <div class="video-artist">{{ v.artist }}</div> }
                     @if (v.videoName) { <div class="video-filename">{{ v.videoName }}</div> }
                   </div>
                   @if (session.isHost) {
                     <button (click)="deleteVideo(v, $event)" [disabled]="deletingId() === v.videoId"
-                      class="btn-delete-video" title="Remove from library">🗑️</button>
+                      class="btn-delete-video" [title]="'phone.performance.queue.removeVideoTitle' | t">🗑️</button>
                   }
                 </div>
               }
@@ -233,11 +233,13 @@
             <!-- PAGER -->
             @if (videoPage() > 0 || videoHasMore()) {
               <div class="pager-row">
-                <button class="btn pager-btn" [disabled]="videoPage() === 0 || searching()" (click)="prevVideoPage()" aria-label="Previous page">
+                <button class="btn pager-btn" [disabled]="videoPage() === 0 || searching()" (click)="prevVideoPage()"
+                  [attr.aria-label]="'phone.performance.queue.prevPageAria' | t">
                   <svg lucideChevronLeft class="pager-icon" [size]="18"></svg>
                 </button>
-                <span class="pager-info">Page {{ videoPage() + 1 }}</span>
-                <button class="btn pager-btn" [disabled]="!videoHasMore() || searching()" (click)="nextVideoPage()" aria-label="Next page">
+                <span class="pager-info">{{ 'phone.performance.queue.pageInfo' | t:{ page: videoPage() + 1 } }}</span>
+                <button class="btn pager-btn" [disabled]="!videoHasMore() || searching()" (click)="nextVideoPage()"
+                  [attr.aria-label]="'phone.performance.queue.nextPageAria' | t">
                   <svg lucideChevronRight class="pager-icon" [size]="18"></svg>
                 </button>
               </div>
@@ -246,21 +248,21 @@
 
           @if (session.isHost) {
             <button class="btn btn-secondary import-from-file-btn" (click)="openFileImport()">
-              Import From File
+              {{ 'phone.performance.queue.importFromFile' | t }}
             </button>
             <button class="btn btn-secondary import-from-file-btn" (click)="openRegisterScan()">
-              Register video
+              {{ 'phone.performance.queue.registerVideo' | t }}
             </button>
           }
 
-          <label class="field-label">Select performers</label>
+          <label class="field-label">{{ 'phone.performance.queue.selectPerformers' | t }}</label>
           <div class="performers-slider-wrap">
             <label class="slider-row">
-              <span class="performers-count">Performers: <strong>{{ slotCount() }}</strong></span>
+              <span class="performers-count">{{ 'phone.performance.queue.performersCountLabel' | t }} <strong>{{ slotCount() }}</strong></span>
               <input type="range" min="1" [max]="maxPerformers()"
                 [value]="slotCount()" (input)="setSlotCount(+$any($event.target).value)"
                 class="range-input slider-flex" />
-              <span class="performers-max">max {{ maxPerformers() }}</span>
+              <span class="performers-max">{{ 'phone.performance.queue.performersMax' | t:{ max: maxPerformers() } }}</span>
             </label>
           </div>
           <div class="players-checkbox-list">
@@ -270,14 +272,18 @@
                 <input type="checkbox" [checked]="selectedPerformers().has(p.playerId)"
                   [disabled]="!selectedPerformers().has(p.playerId) && selectedPerformers().size >= slotCount()"
                   (change)="togglePerformer(p.playerId)" />
-                {{ p.displayName }}{{ p.playerId === session.playerId ? ' (you)' : '' }}
+                @if (p.playerId === session.playerId) {
+                  {{ 'phone.performance.queue.playerYou' | t:{ name: p.displayName } }}
+                } @else {
+                  {{ p.displayName }}
+                }
               </label>
             }
           </div>
 
           <button class="btn btn-primary queue-submit-btn"
             [disabled]="queuing() || !selectedVideo()" (click)="confirmQueue()">
-            {{ queuing() ? 'Queuing…' : (selectedVideo() ? 'Queue selected video' : 'Select a video to queue') }}
+            {{ (queuing() ? 'phone.performance.queue.queuing' : (selectedVideo() ? 'phone.performance.queue.submitSelected' : 'phone.performance.queue.submitEmpty')) | t }}
           </button>
           @if (queueError()) { <p class="error-msg action-error-bottom">{{ queueError() }}</p> }
         </div>
@@ -287,35 +293,35 @@
       @if (importOpen()) {
         <div class="modal-backdrop">
           <div class="modal-card">
-            <div class="modal-title">Import video to Library</div>
+            <div class="modal-title">{{ 'phone.performance.importYoutube.title' | t }}</div>
 
-            <label class="field-label">YouTube URL</label>
-            <input type="url" [(ngModel)]="importUrl" placeholder="https://youtu.be/..." class="input field-input" />
+            <label class="field-label">{{ 'phone.performance.importYoutube.urlLabel' | t }}</label>
+            <input type="url" [(ngModel)]="importUrl" [placeholder]="'phone.performance.importYoutube.urlPlaceholder' | t" class="input field-input" />
 
-            <label class="field-label">Song title (optional)</label>
-            <input type="text" [(ngModel)]="importSongTitle" placeholder="e.g. Bohemian Rhapsody" class="input field-input" />
+            <label class="field-label">{{ 'phone.performance.importYoutube.songTitleLabel' | t }}</label>
+            <input type="text" [(ngModel)]="importSongTitle" [placeholder]="'phone.performance.importYoutube.songTitlePlaceholder' | t" class="input field-input" />
 
-            <label class="field-label">Artist (optional)</label>
-            <input type="text" [(ngModel)]="importArtist" placeholder="e.g. Queen" class="input field-input" />
+            <label class="field-label">{{ 'phone.performance.importYoutube.artistLabel' | t }}</label>
+            <input type="text" [(ngModel)]="importArtist" [placeholder]="'phone.performance.importYoutube.artistPlaceholder' | t" class="input field-input" />
 
             @if (importEmbedUrl()) {
               <div class="video-preview-wrapper">
                 <iframe [src]="importEmbedUrl()!" class="video-preview-iframe"
                   allow="autoplay; encrypted-media" allowfullscreen></iframe>
               </div>
-              <p class="preview-help-text">Does the video load correctly? If so, confirm to add it to the library.</p>
+              <p class="preview-help-text">{{ 'phone.performance.importYoutube.previewHelp' | t }}</p>
               <div class="modal-actions">
                 <button class="btn btn-primary btn-flex" [disabled]="importing()" (click)="confirmImport()">
-                  {{ importing() ? 'Importing…' : 'Confirm import' }}
+                  {{ (importing() ? 'phone.performance.importYoutube.importing' : 'phone.performance.importYoutube.confirm') | t }}
                 </button>
-                <button class="btn btn-flex" (click)="closeImport()">Cancel</button>
+                <button class="btn btn-flex" (click)="closeImport()">{{ 'common.cancel' | t }}</button>
               </div>
             } @else {
               <div class="modal-actions">
                 <button class="btn btn-primary btn-flex" [disabled]="!importUrl" (click)="previewImport()">
-                  Preview
+                  {{ 'phone.performance.importYoutube.preview' | t }}
                 </button>
-                <button class="btn btn-flex" (click)="closeImport()">Cancel</button>
+                <button class="btn btn-flex" (click)="closeImport()">{{ 'common.cancel' | t }}</button>
               </div>
             }
             @if (importError()) { <p class="error-msg action-error">{{ importError() }}</p> }
@@ -327,40 +333,40 @@
       @if (fileImportOpen()) {
         <div class="modal-backdrop">
           <div class="modal-card">
-            <div class="modal-title">Import from file</div>
+            <div class="modal-title">{{ 'phone.performance.importFile.title' | t }}</div>
 
-            <label class="field-label">File</label>
+            <label class="field-label">{{ 'phone.performance.importFile.fileLabel' | t }}</label>
             <input #fileInput type="file" accept="video/*" (change)="onFileSelected($event)"
               class="file-input-hidden" />
             <button type="button" class="btn btn-secondary file-pick-btn" (click)="fileInput.click()">
-              {{ fileImportName() ? 'Choose a different file' : 'Choose file…' }}
+              {{ (fileImportName() ? 'phone.performance.importFile.chooseDifferentFile' : 'phone.performance.importFile.chooseFile') | t }}
             </button>
             @if (fileImportName()) {
               <div class="selected-filename">{{ fileImportName() }}</div>
             }
 
-            <label class="field-label">Artist</label>
+            <label class="field-label">{{ 'phone.performance.videoFields.artist' | t }}</label>
             <input type="text" [(ngModel)]="fileArtist" class="input field-input" />
 
-            <label class="field-label">Song</label>
+            <label class="field-label">{{ 'phone.performance.videoFields.song' | t }}</label>
             <input type="text" [(ngModel)]="fileSong" class="input field-input" />
 
-            <label class="field-label">Duration</label>
+            <label class="field-label">{{ 'phone.performance.videoFields.duration' | t }}</label>
             <input type="text" [ngModel]="fileDuration()" (ngModelChange)="fileDuration.set($event)"
-              placeholder="e.g. 3:45" class="input field-input" />
+              [placeholder]="'phone.performance.videoFields.durationPlaceholder' | t" class="input field-input" />
 
-            <label class="field-label">Language</label>
+            <label class="field-label">{{ 'phone.performance.videoFields.language' | t }}</label>
             <select [(ngModel)]="fileLanguage" class="input field-input">
               @for (lang of importLanguages; track lang) {
-                <option [value]="lang">{{ lang }}</option>
+                <option [value]="lang">{{ ('phone.performance.videoLanguages.' + lang) | t }}</option>
               }
             </select>
 
             <div class="modal-actions">
               <button class="btn btn-primary btn-flex" [disabled]="fileImporting()" (click)="submitFileImport()">
-                {{ fileImporting() ? 'Uploading…' : 'Submit' }}
+                {{ (fileImporting() ? 'phone.performance.importFile.uploading' : 'common.submit') | t }}
               </button>
-              <button class="btn btn-flex" [disabled]="fileImporting()" (click)="closeFileImport()">Cancel</button>
+              <button class="btn btn-flex" [disabled]="fileImporting()" (click)="closeFileImport()">{{ 'common.cancel' | t }}</button>
             </div>
             @if (fileImportError()) { <p class="error-msg action-error">{{ fileImportError() }}</p> }
           </div>
@@ -372,52 +378,52 @@
         <div class="modal-backdrop">
           <div class="modal-card">
             @if (registerTarget() === null) {
-              <div class="modal-title">Register videos</div>
+              <div class="modal-title">{{ 'phone.performance.registerVideo.title' | t }}</div>
               @if (scanning()) {
-                <div class="search-status-text">Scanning video folder…</div>
+                <div class="search-status-text">{{ 'phone.performance.registerVideo.scanning' | t }}</div>
               } @else if (scanError()) {
                 <p class="error-msg action-error">{{ scanError() }}</p>
               } @else if (newVideos().length === 0) {
-                <div class="search-status-text">No new files found. Everything is already registered.</div>
+                <div class="search-status-text">{{ 'phone.performance.registerVideo.empty' | t }}</div>
               } @else {
                 <div class="scan-list">
                   @for (path of newVideos(); track path) {
                     <div class="scan-row">
                       <div class="scan-filename">{{ fileNameOf(path) }}</div>
-                      <button class="btn btn-primary scan-add-btn" (click)="startAdd(path)">Add</button>
+                      <button class="btn btn-primary scan-add-btn" (click)="startAdd(path)">{{ 'common.add' | t }}</button>
                     </div>
                   }
                 </div>
               }
               <div class="modal-actions">
-                <button class="btn btn-flex" (click)="closeRegisterScan()">Close</button>
+                <button class="btn btn-flex" (click)="closeRegisterScan()">{{ 'common.close' | t }}</button>
               </div>
             } @else {
-              <div class="modal-title">Register “{{ fileNameOf(registerTarget()!) }}”</div>
+              <div class="modal-title">{{ 'phone.performance.registerVideo.registerItemTitle' | t:{ filename: fileNameOf(registerTarget()!) } }}</div>
 
-              <label class="field-label">Artist</label>
+              <label class="field-label">{{ 'phone.performance.videoFields.artist' | t }}</label>
               <input type="text" [(ngModel)]="regArtist" class="input field-input" />
 
-              <label class="field-label">Song</label>
+              <label class="field-label">{{ 'phone.performance.videoFields.song' | t }}</label>
               <input type="text" [(ngModel)]="regSong" class="input field-input" />
 
-              <label class="field-label">Duration (seconds)</label>
-              <input type="text" inputmode="numeric" [(ngModel)]="regDuration" placeholder="e.g. 225"
+              <label class="field-label">{{ 'phone.performance.videoFields.durationSeconds' | t }}</label>
+              <input type="text" inputmode="numeric" [(ngModel)]="regDuration" [placeholder]="'phone.performance.videoFields.durationSecondsPlaceholder' | t"
                 class="input field-input" />
 
-              <label class="field-label">Language</label>
+              <label class="field-label">{{ 'phone.performance.videoFields.language' | t }}</label>
               <select [(ngModel)]="regLanguage" class="input field-input">
                 @for (lang of importLanguages; track lang) {
-                  <option [value]="lang">{{ lang }}</option>
+                  <option [value]="lang">{{ ('phone.performance.videoLanguages.' + lang) | t }}</option>
                 }
               </select>
 
               <div class="modal-actions">
                 <button class="btn btn-primary btn-flex" [disabled]="!canRegister || registering()"
                   (click)="submitRegister()">
-                  {{ registering() ? 'Registering…' : 'Submit' }}
+                  {{ (registering() ? 'phone.performance.registerVideo.registering' : 'common.submit') | t }}
                 </button>
-                <button class="btn btn-flex" [disabled]="registering()" (click)="cancelAdd()">Back</button>
+                <button class="btn btn-flex" [disabled]="registering()" (click)="cancelAdd()">{{ 'common.back' | t }}</button>
               </div>
               @if (registerError()) { <p class="error-msg action-error">{{ registerError() }}</p> }
             }

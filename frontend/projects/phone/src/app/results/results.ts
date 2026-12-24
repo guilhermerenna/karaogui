@@ -8,10 +8,12 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { RealtimeService } from 'realtime';
+import { TranslatePipe } from 'ui';
 
 @Component({
   selector: 'app-results',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslatePipe],
   templateUrl: './results.html',
   styleUrl: './results.scss',
 })

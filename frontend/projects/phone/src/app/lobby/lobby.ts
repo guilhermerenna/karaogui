@@ -4,11 +4,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { GameApiService } from 'api';
 import { RealtimeService } from 'realtime';
 import type { SessionInfo } from 'contracts';
+import { TranslatePipe, TranslationKey } from 'ui';
 
 @Component({
   selector: 'app-lobby',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './lobby.html',
   styleUrl: './lobby.scss',
 })
@@ -17,7 +18,7 @@ export class LobbyComponent implements OnInit, OnDestroy {
   joinCodeDisplay = '';
   joinCode = '';
   starting = signal(false);
-  error = signal('');
+  errorKey = signal<TranslationKey | null>(null);
 
   private resnapSub: any = null;
 
@@ -65,7 +66,7 @@ export class LobbyComponent implements OnInit, OnDestroy {
   startGame() {
     if (!this.session) return;
     this.starting.set(true);
-    this.error.set('');
+    this.errorKey.set(null);
     this.api.startGame(this.session.gameId, this.session.token).subscribe({
       next: (snap) => {
         this.rt.applySnapshot(snap);
@@ -75,9 +76,11 @@ export class LobbyComponent implements OnInit, OnDestroy {
         this.starting.set(false);
         const code = err.error?.error?.code;
         if (code === 'NOT_ENOUGH_PLAYERS') {
-          this.error.set('Need at least 3 players to start.');
+          this.errorKey.set('phone.lobby.errors.notEnoughPlayers');
         } else {
-          this.error.set(err.status === 409 ? 'Game already started.' : 'Could not start game.');
+          this.errorKey.set(
+            err.status === 409 ? 'phone.lobby.errors.alreadyStarted' : 'phone.lobby.errors.couldNotStart',
+          );
         }
       },
     });

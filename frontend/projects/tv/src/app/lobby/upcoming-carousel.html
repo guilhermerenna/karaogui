@@ -1,6 +1,6 @@
-<footer class="upcoming-footer" aria-label="Up next">
+<footer class="upcoming-footer" [attr.aria-label]="'tv.upcoming.ariaLabel' | t">
   <div class="upcoming-header">
-    <span class="upcoming-title">Up Next</span>
+    <span class="upcoming-title">{{ 'tv.upcoming.title' | t }}</span>
     <span class="upcoming-count">{{ items().length }}</span>
     @if (pageCount() > 1) {
       <div class="upcoming-dots" aria-hidden="true">
@@ -15,7 +15,7 @@
     @for (card of visibleCards(); track card.item.performanceId) {
       <div class="upcoming-card" [class.is-next]="card.position === 1">
         <span class="upcoming-badge">
-          {{ card.position === 1 ? 'NEXT' : '#' + card.position }}
+          {{ card.position === 1 ? ('tv.upcoming.nextBadge' | t) : '#' + card.position }}
         </span>
         <div class="upcoming-info">
           <div class="upcoming-song-row">

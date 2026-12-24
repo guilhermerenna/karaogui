@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 import { GameApiService } from 'api';
 import type { CommentDto, GameSnapshotDto, ScoreResultDto, VideoDto } from 'contracts';
 import { RealtimeService } from 'realtime';
+import { LanguageSwitcherComponent } from 'ui';
 import { HomeComponent } from './home/home';
 import { CreateGameComponent } from './create/create-game';
 import { JoinGameComponent } from './join/join-game';
@@ -88,6 +89,7 @@ class MockPhoneRealtimeService extends RealtimeService {
     LobbyComponent,
     PerformanceComponent,
     ResultsComponent,
+    LanguageSwitcherComponent,
   ],
   providers: [
     MockPhoneRealtimeService,

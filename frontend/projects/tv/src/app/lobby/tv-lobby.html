@@ -2,27 +2,27 @@
   @if (pairingCode()) {
     <!-- TV-first pairing: show the code, wait for host to create game -->
     <div class="tv-waiting">
-      <div class="tv-title">KaraoGUI</div>
-      <div class="tv-subtitle tv-waiting-subtitle">Enter this code when creating the game</div>
+      <div class="tv-title">{{ 'common.appName' | t }}</div>
+      <div class="tv-subtitle tv-waiting-subtitle">{{ 'tv.lobby.pairingSubtitle' | t }}</div>
       <div class="tv-join-code tv-waiting-code">
         {{ pairingCodeDisplay() }}
       </div>
-      <div class="tv-waiting-hint">Waiting for host…</div>
+      <div class="tv-waiting-hint">{{ 'tv.lobby.waitingForHost' | t }}</div>
     </div>
   } @else if (!gameId && !joinCode) {
     <div class="tv-waiting">
-      <div class="tv-title">KaraoGUI</div>
-      <div class="tv-subtitle">Loading…</div>
+      <div class="tv-title">{{ 'common.appName' | t }}</div>
+      <div class="tv-subtitle">{{ 'common.loading' | t }}</div>
     </div>
-  } @else if (error()) {
+  } @else if (errorKey()) {
     <div class="tv-waiting">
-      <div class="tv-title">KaraoGUI</div>
-      <div class="tv-subtitle tv-error-text">{{ error() }}</div>
+      <div class="tv-title">{{ 'common.appName' | t }}</div>
+      <div class="tv-subtitle tv-error-text">{{ errorKey()! | t }}</div>
     </div>
   } @else if (!loaded()) {
     <div class="tv-waiting">
-      <div class="tv-title">KaraoGUI</div>
-      <div class="tv-subtitle">Loading…</div>
+      <div class="tv-title">{{ 'common.appName' | t }}</div>
+      <div class="tv-subtitle">{{ 'common.loading' | t }}</div>
     </div>
   } @else {
     <div class="tv-content" [class.wide-sidebar]="wideSidebar()">
@@ -30,8 +30,8 @@
       <!-- GAME OVER OVERLAY -->
       @if (rt.gameEnded$()) {
         <div class="game-over-overlay">
-          <div class="game-over-title">Game Over</div>
-          <div class="game-over-subtitle">Final Standings</div>
+          <div class="game-over-title">{{ 'common.gameOver' | t }}</div>
+          <div class="game-over-subtitle">{{ 'common.finalStandings' | t }}</div>
 
           <div class="standings-container">
             @for (entry of resultPage(); track entry.rank) {
@@ -41,7 +41,7 @@
                 [class.rank-3]="entry.rank === 3">
                 <span class="standings-medal">{{ tvMedal(entry.rank) }}</span>
                 <span class="standings-name">{{ entry.displayName }}</span>
-                <span class="standings-score">{{ entry.score }} pts</span>
+                <span class="standings-score">{{ 'common.points' | t:{ points: entry.score } }}</span>
               </div>
             }
           </div>
@@ -65,12 +65,12 @@
               <div class="tv-perf-banner confirming" [class.volunteer-phase]="volunteerPhase()">
                 <div class="tv-perf-title tv-song-title">
                   <span class="tv-song-icon" aria-hidden="true">🎵</span>
-                  <span class="tv-song-name">{{ perf.songTitle || perf.videoName || 'Karaoke' }}</span>
+                  <span class="tv-song-name">{{ perf.songTitle || perf.videoName || ('common.karaokeFallback' | t) }}</span>
                   @if (perf.artist) {
                     <span class="tv-song-artist">— {{ perf.artist }}</span>
                   }
                 </div>
-                <div class="tv-countdown">{{ volunteerPhase() ? volunteerSecondsLeft() : secondsLeft() }}s</div>
+                <div class="tv-countdown">{{ 'common.secondsShort' | t:{ seconds: volunteerPhase() ? volunteerSecondsLeft() : secondsLeft() } }}</div>
                 <div class="tv-confirm-performers">
                   @for (slot of perf.slots; track slot.slotId) {
                     <div class="tv-confirm-chip"
@@ -81,18 +81,18 @@
                       </span>
                       <span class="tv-confirm-name">{{ slot.currentPlayerName }}</span>
                       <span class="tv-confirm-status">
-                        {{ slot.state === 'CONFIRMED' ? 'Ready' : slot.state === 'REPLACED' ? 'Sub ready' : 'Waiting…' }}
+                        {{ (slot.state === 'CONFIRMED' ? 'tv.lobby.confirm.ready' : slot.state === 'REPLACED' ? 'tv.lobby.confirm.subReady' : 'tv.lobby.confirm.waiting') | t }}
                       </span>
                     </div>
                   }
                 </div>
                 @if (volunteerPhase()) {
                   <div class="tv-perf-hint tv-volunteer-hint">
-                    Open slot! Grab your phone and volunteer to sing
+                    {{ 'tv.lobby.confirm.volunteerHint' | t }}
                   </div>
                 } @else {
                   <div class="tv-perf-hint">
-                    Confirm on your phone to start
+                    {{ 'tv.lobby.confirm.confirmHint' | t }}
                   </div>
                 }
               </div>
@@ -111,14 +111,14 @@
                     [youtubeUrl]="perf.youtubeUrl" />
                 } @else {
                   <div class="tv-video-unavailable">
-                    Video unavailable
+                    {{ 'tv.lobby.running.videoUnavailable' | t }}
                   </div>
                 }
                 <div class="tv-running-song">
                   <div class="tv-song-icon">
                     <svg lucideMusic class="music-icon"></svg>
                   </div>
-                  <span class="tv-song-name">{{ perf.songTitle || perf.videoName || 'Karaoke' }}</span>
+                  <span class="tv-song-name">{{ perf.songTitle || perf.videoName || ('common.karaokeFallback' | t) }}</span>
                   @if (perf.artist) {
                     <span class="tv-song-artist">- {{ perf.artist }}</span>
                   }
@@ -126,14 +126,14 @@
                 @if (perf.durationSeconds) {
                   <div class="tv-progress-track">
                     <div class="tv-progress-fill" [style.width.%]="judgingPct()">
-                      <span class="tv-progress-label">{{ judgingSecondsLeft() }}s</span>
+                      <span class="tv-progress-label">{{ 'common.secondsShort' | t:{ seconds: judgingSecondsLeft() } }}</span>
                     </div>
                   </div>
                 }
                 @if (judgingGraceSecondsLeft() > 0) {
                   <div class="tv-judge-overlay">
-                    <div class="tv-perf-title">Waiting for judges</div>
-                    <div class="tv-countdown">{{ judgingGraceSecondsLeft() }}s</div>
+                    <div class="tv-perf-title">{{ 'tv.lobby.running.waitingForJudges' | t }}</div>
+                    <div class="tv-countdown">{{ 'common.secondsShort' | t:{ seconds: judgingGraceSecondsLeft() } }}</div>
                     <div class="tv-judge-status-list">
                       @for (judge of perf.judges; track judge.judgePlayerId) {
                         <div class="tv-judge-status-chip"
@@ -144,13 +144,13 @@
                           </span>
                           <span class="tv-judge-status-name">{{ judge.displayName }}</span>
                           <span class="tv-judge-status-label">
-                            {{ judge.submitted ? 'Judged' : 'Judging' }}
+                            {{ (judge.submitted ? 'tv.lobby.judges.judged' : 'tv.lobby.judges.judging') | t }}
                           </span>
                         </div>
                       }
                     </div>
                     <div class="tv-perf-hint">
-                      Evaluate using your phone
+                      {{ 'tv.lobby.running.evaluateHint' | t }}
                     </div>
                   </div>
                 }
@@ -159,12 +159,12 @@
 
             @if (perf.state === 'LOCKED') {
               <div class="tv-perf-banner locked">
-                <div class="tv-perf-title results-title">Results</div>
+                <div class="tv-perf-title results-title">{{ 'common.results' | t }}</div>
                 <div class="tv-scores-container">
                   @for (s of rt.lockedScores$(); track s.playerId) {
                     <div class="tv-score-row">
                       <span class="tv-score-name">{{ s.displayName }}</span>
-                      <span class="tv-score-pts">{{ s.points }} pts</span>
+                      <span class="tv-score-pts">{{ 'common.points' | t:{ points: s.points } }}</span>
                     </div>
                   }
                 </div>
@@ -173,18 +173,18 @@
 
             @if (perf.state === 'SKIPPED') {
               <div class="tv-perf-banner skipped">
-                <div class="tv-perf-title skipped-title">Performance skipped</div>
+                <div class="tv-perf-title skipped-title">{{ 'tv.lobby.skipped' | t }}</div>
               </div>
             }
           } @else if (rt.gameState$() === 'ACTIVE') {
             <div class="tv-center-idle">
-              <div class="tv-title">KaraoGUI</div>
-              <div class="tv-subtitle">Waiting for next performance…</div>
+              <div class="tv-title">{{ 'common.appName' | t }}</div>
+              <div class="tv-subtitle">{{ 'common.waitingForNextPerformance' | t }}</div>
             </div>
           } @else {
             <div class="tv-center-idle">
-              <div class="tv-title">KaraoGUI</div>
-              <div class="tv-subtitle">Scan the join code to play</div>
+              <div class="tv-title">{{ 'common.appName' | t }}</div>
+              <div class="tv-subtitle">{{ 'tv.lobby.scanToPlay' | t }}</div>
             </div>
           }
         </div>
@@ -202,53 +202,53 @@
           @let perf = rt.currentPerformance$()!;
           <div class="performers-judges">
             <div class="pj-col">
-              <div class="tv-label">Performers</div>
+              <div class="tv-label">{{ 'common.performers' | t }}</div>
               <div class="performers-list">
                 @for (slot of perf.slots; track slot.slotId) {
                   <div class="tv-slot-card"
                     [class.confirmed]="slot.state === 'CONFIRMED' || slot.state === 'REPLACED'"
                     [class.pending]="slot.state === 'PENDING'">
                     <span class="tv-slot-name">{{ slot.currentPlayerName }}</span>
-                    <span class="tv-slot-badge">{{ slot.state }}</span>
+                    <span class="tv-slot-badge">{{ ('tv.lobby.slotStates.' + slot.state) | t }}</span>
                   </div>
                 }
               </div>
             </div>
             <div class="pj-col">
-              <div class="tv-label">Judges</div>
+              <div class="tv-label">{{ 'tv.lobby.judges.label' | t }}</div>
               <div class="judges-list">
                 @for (judge of perf.judges; track judge.judgePlayerId) {
                   <div class="tv-slot-card judge-card"
                     [class.confirmed]="judge.submitted"
                     [class.pending]="!judge.submitted">
                     <span class="tv-slot-name">{{ judge.displayName }}</span>
-                    <span class="tv-slot-badge">{{ judge.submitted ? 'Judged' : 'Judging' }}</span>
+                    <span class="tv-slot-badge">{{ (judge.submitted ? 'tv.lobby.judges.judged' : 'tv.lobby.judges.judging') | t }}</span>
                   </div>
                 } @empty {
-                  <div class="tv-no-scores">No judges</div>
+                  <div class="tv-no-scores">{{ 'tv.lobby.judges.none' | t }}</div>
                 }
               </div>
             </div>
           </div>
         } @else {
           <div class="tv-state-badge" [class.active]="rt.gameState$() === 'ACTIVE'">
-            {{ rt.gameState$() === 'ACTIVE' ? 'Game in progress' : 'Waiting for host to start' }}
+            {{ (rt.gameState$() === 'ACTIVE' ? 'tv.lobby.stateBadge.active' : 'tv.lobby.stateBadge.waiting') | t }}
           </div>
-          <div class="tv-label">Players</div>
+          <div class="tv-label">{{ 'common.players' | t }}</div>
           <ul class="tv-player-list"
             [class.two-col]="twoColPlayers()"
             [style.--col-rows]="twoColPlayers() ? playerRows() : null">
             @for (p of rt.players$(); track p.playerId) {
               <li class="tv-player">
                 <span class="tv-player-name">{{ p.displayName }}</span>
-                @if (p.isHost) { <span class="tv-host-badge">host</span> }
+                @if (p.isHost) { <span class="tv-host-badge">{{ 'common.hostBadge' | t }}</span> }
               </li>
             }
           </ul>
         }
 
         <!-- MIDDLE: ranking + comments -->
-        <div class="tv-label">Ranking</div>
+        <div class="tv-label">{{ 'tv.lobby.ranking' | t }}</div>
         @if (rt.ranking$().length) {
           <ol class="tv-rank-list"
             [class.two-col]="twoColRanking()"
@@ -257,16 +257,16 @@
               <li class="tv-rank-entry">
                 <span class="tv-rank-pos">{{ entry.rank }}</span>
                 <span class="tv-rank-name">{{ entry.displayName }}</span>
-                <span class="tv-rank-score">{{ entry.score }} pts</span>
+                <span class="tv-rank-score">{{ 'common.points' | t:{ points: entry.score } }}</span>
               </li>
             }
           </ol>
         } @else {
-          <div class="tv-no-scores">No scores yet</div>
+          <div class="tv-no-scores">{{ 'tv.lobby.noScoresYet' | t }}</div>
         }
 
         @if (rt.comments$().length) {
-          <div class="tv-label chat-label">Chat</div>
+          <div class="tv-label chat-label">{{ 'tv.lobby.chat' | t }}</div>
           <div class="tv-comments">
             @for (c of rt.comments$().slice(0, 8); track c.commentId) {
               <div class="tv-comment">
@@ -282,11 +282,14 @@
 
         <!-- BOTTOM: join code -->
         <div class="tv-join-code-container">
-          <div class="tv-label">Join code</div>
+          <div class="tv-label">{{ 'common.joinCode' | t }}</div>
           <div class="tv-join-code">{{ joinCodeDisplay }}</div>
         </div>
       </div>
     </div>
   }
-  <div class="tv-app-version">{{ appVersion }}</div>
+  <div class="tv-corner-meta">
+    <ui-language-switcher theme="dark" />
+    <span class="tv-app-version">{{ appVersion }}</span>
+  </div>
 </div>
